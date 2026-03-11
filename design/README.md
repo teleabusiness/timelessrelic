@@ -2,15 +2,15 @@
 
 ## Brand Colors
 
-| Preview | Role | Hex |
-|---|---|---|
-| ![](https://placehold.co/12x12/652c91/652c91.png) | Primary | `#652c91` |
-| ![](https://placehold.co/12x12/4d4352/4d4352.png) | Dark Neutral | `#4d4352` |
-| ![](https://placehold.co/12x12/b2a7b8/b2a7b8.png) | Light Neutral | `#b2a7b8` |
-| ![](https://placehold.co/12x12/005c4e/005c4e.png) | Deep Green | `#005c4e` |
-| ![](https://placehold.co/12x12/00927e/00927e.png) | Accent Green | `#00927e` |
-| ![](https://placehold.co/12x12/ffffff/ffffff.png) | White | `#ffffff` |
-| ![](https://placehold.co/12x12/000000/000000.png) | Black | `#000000` |
+| Role | Hex |
+|---|---|
+| Primary | ![](https://placehold.co/12x12/652c91/652c91.png) `#652c91` |
+| Dark Neutral | ![](https://placehold.co/12x12/4d4352/4d4352.png) `#4d4352` |
+| Light Neutral | ![](https://placehold.co/12x12/b2a7b8/b2a7b8.png) `#b2a7b8` |
+| Deep Green | ![](https://placehold.co/12x12/005c4e/005c4e.png) `#005c4e` |
+| Accent Green | ![](https://placehold.co/12x12/00927e/00927e.png) `#00927e` |
+| White | ![](https://placehold.co/12x12/f0f0f0/f0f0f0.png) `#ffffff` |
+| Black | ![](https://placehold.co/12x12/000000/000000.png) `#000000` |
 
 ---
 
