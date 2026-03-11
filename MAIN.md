@@ -1,5 +1,7 @@
 # Timeless Relic
 
+**Solutions that last.**
+
 Company info:
 
 Timeless Relic LLC
