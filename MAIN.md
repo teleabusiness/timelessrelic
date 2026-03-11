@@ -1,5 +1,11 @@
 # Timeless Relic
 
+Company info:
+Timeless Relic LLC
+1317 Edgewater Drive, #2177, Orlando, FL 32804
+
+---
+
 Companies we worked with:
 - skeeled - https://www.skeeled.com/
 - secjur - https://www.secjur.com
