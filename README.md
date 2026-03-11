@@ -1,6 +1,6 @@
 <p align="center"><img src="design/logo-one-line-color.svg" alt="Timeless Relic" width="480"/></p>
 
-<p align="center">Solutions that last.</p>
+<h1 align="center">Timeless Relic - Solutions that last.</h1>
 
 Mono repo for Timeless Relic.
 
