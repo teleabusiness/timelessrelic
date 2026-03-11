@@ -21,8 +21,8 @@ Square profile images for social media (LinkedIn, etc.).
 
 | Preview | File | Description |
 |---|---|---|
-| [![](avatar-color.png)](avatar-color.png) | `avatar-color.png` | Color version on white background |
-| [![](avatar-inverse-color.png)](avatar-inverse-color.png) | `avatar-inverse-color.png` | Inverse — light mark on dark background |
+| <a href="avatar-color.png"><img src="avatar-color.png" width="48"/></a> | `avatar-color.png` | Color version on white background |
+| <a href="avatar-inverse-color.png"><img src="avatar-inverse-color.png" width="48"/></a> | `avatar-inverse-color.png` | Inverse — light mark on dark background |
 
 ---
 
@@ -31,10 +31,10 @@ Compact mark for use at small sizes (app icons, favicons, UI).
 
 | Preview | File | Description |
 |---|---|---|
-| [![](favicon.ico)](favicon.ico) | `favicon.ico` | Browser favicon |
-| [![](icon-color.png)](icon-color.png) | `icon-color.png` | Primary color mark (`#652c91`) |
-| [![](icon-black.png)](icon-black.png) | `icon-black.png` | Black mark — for use on light backgrounds |
-| [![](icon-white.png)](icon-white.png) | `icon-white.png` | White mark — for use on dark backgrounds |
+| <a href="favicon.ico"><img src="favicon.ico" width="24"/></a> | `favicon.ico` | Browser favicon |
+| <a href="icon-color.png"><img src="icon-color.png" width="32"/></a> | `icon-color.png` | Primary color mark (`#652c91`) |
+| <a href="icon-black.png"><img src="icon-black.png" width="32"/></a> | `icon-black.png` | Black mark — for use on light backgrounds |
+| <a href="icon-white.png"><img src="icon-white.png" width="32"/></a> | `icon-white.png` | White mark — for use on dark backgrounds |
 
 ---
 
@@ -43,9 +43,9 @@ Horizontal lockup. Use when width is available.
 
 | Preview | File | Format | Description |
 |---|---|---|---|
-| [![](logo-one-line-color.png)](logo-one-line-color.svg) | `logo-one-line-color.svg` | SVG | Color — scalable, preferred |
-| [![](logo-one-line-color.png)](logo-one-line-color.png) | `logo-one-line-color.png` | PNG | Color — raster fallback |
-| [![](logo-one-line-white.png)](logo-one-line-white.png) | `logo-one-line-white.png` | PNG | White — for dark backgrounds |
+| <a href="logo-one-line-color.svg"><img src="logo-one-line-color.png" width="120"/></a> | `logo-one-line-color.svg` | SVG | Color — scalable, preferred |
+| <a href="logo-one-line-color.png"><img src="logo-one-line-color.png" width="120"/></a> | `logo-one-line-color.png` | PNG | Color — raster fallback |
+| <a href="logo-one-line-white.png"><img src="logo-one-line-white.png" width="120"/></a> | `logo-one-line-white.png` | PNG | White — for dark backgrounds |
 
 ---
 
@@ -54,16 +54,16 @@ Stacked lockup. Use in square or vertical contexts.
 
 | Preview | File | Format | Description |
 |---|---|---|---|
-| [![](logo-two-lines-color.png)](logo-two-lines-color.svg) | `logo-two-lines-color.svg` | SVG | Color — scalable, preferred |
-| [![](logo-two-lines-color.png)](logo-two-lines-color.png) | `logo-two-lines-color.png` | PNG | Color — raster fallback |
-| [![](logo-two-lines-white.png)](logo-two-lines-white.png) | `logo-two-lines-white.png` | PNG | White — for dark backgrounds |
+| <a href="logo-two-lines-color.svg"><img src="logo-two-lines-color.png" width="80"/></a> | `logo-two-lines-color.svg` | SVG | Color — scalable, preferred |
+| <a href="logo-two-lines-color.png"><img src="logo-two-lines-color.png" width="80"/></a> | `logo-two-lines-color.png` | PNG | Color — raster fallback |
+| <a href="logo-two-lines-white.png"><img src="logo-two-lines-white.png" width="80"/></a> | `logo-two-lines-white.png` | PNG | White — for dark backgrounds |
 
 ---
 
 ### Mascot
 | Preview | File | Description |
 |---|---|---|
-| [![](coati-mascot.png)](coati-mascot.png) | `coati-mascot.png` | Coati mascot illustration |
+| <a href="coati-mascot.png"><img src="coati-mascot.png" width="64"/></a> | `coati-mascot.png` | Coati mascot illustration — generated with Gemini |
 
 ---
 
