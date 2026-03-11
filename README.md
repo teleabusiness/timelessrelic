@@ -1,6 +1,4 @@
-<p align="center"><img src="design/logo-one-line-color.svg" alt="Timeless Relic" width="240"/></p>
-Mono repo for Timeless Relic
+<p align="center"><img src="design/logo-one-line-color.svg" alt="Timeless Relic" width="480"/></p>
 
-[Company Info](MAIN.md)
-
-[Design Assets](design/README.md)
+- [Company Info](MAIN.md)
+- [Design Assets](design/README.md)
