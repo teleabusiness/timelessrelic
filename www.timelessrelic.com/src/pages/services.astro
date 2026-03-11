@@ -1,0 +1,227 @@
+---
+import Base from '../layouts/Base.astro';
+
+const services = [
+  {
+    title: 'White-Hat Hacking',
+    description: 'Pay us to break into your systems before someone else does. We conduct penetration testing both virtually and on-site, delivering a detailed report of findings, exploited vectors, and remediation steps.',
+  },
+  {
+    title: 'Security Audits',
+    description: 'Basic and medium-depth security audits covering your infrastructure, codebase, and team practices. Every audit ends with a concrete improvement plan and optional team training so the findings actually stick.',
+  },
+  {
+    title: 'Infrastructure Design',
+    description: 'End-to-end infrastructure architecture: disaster recovery, backup strategies, Infrastructure as Code, full observability (metrics, tracing, logging), and alert fatigue reduction. We design for resilience from day one.',
+  },
+  {
+    title: 'Cost Optimisation',
+    description: 'Cloud bills out of control? We audit your spend across providers, identify inefficiencies in architecture and tooling, and build a prioritised plan to cut costs without compromising availability.',
+  },
+  {
+    title: 'Infrastructure Consulting',
+    description: 'Stuck on a hard infrastructure problem? We bring experience across multiple stacks and cloud providers to help you make the right call — whether that\'s an architectural review, a migration strategy, or a technology choice.',
+  },
+  {
+    title: 'Debugging',
+    description: 'Sometimes things break in ways that defy explanation. We dig into infrastructure and software issues — distributed system problems, performance regressions, mysterious failures — and find root causes.',
+  },
+  {
+    title: 'Automation & SOPs/Playbooks',
+    description: 'We build automation that actually gets used: runbooks your team can follow, playbooks for incident response, automation code, and AI agents for repetitive tasks. The goal is always reliable delegation — to people or machines.',
+  },
+  {
+    title: 'Time Management Consultancy',
+    description: 'For teams and individuals. We help engineering teams and leaders design workflows, priorities, and habits that produce sustained output without burnout.',
+  },
+];
+
+const stack = ['Elixir', 'Phoenix / LiveView', 'PostgreSQL'];
+
+const technologies = [
+  'Terraform', 'Linux / BSD', 'Kubernetes', 'Git',
+  'Elixir', 'Phoenix / LiveView', 'AI & LLMs',
+  'Prometheus', 'Grafana', 'SigNoz',
+];
+
+const clouds = [
+  'AWS', 'OVH', 'Scaleway', 'GCP', 'Azure', 'Hetzner', 'Digital Ocean',
+];
+---
+
+<Base title="Services" description="Security, infrastructure, cost optimisation, automation, and consulting — from Timeless Relic.">
+
+  <div class="page-header">
+    <div class="container">
+      <h1>What We Do</h1>
+      <p>We go deep on the problems that matter most to your business.</p>
+    </div>
+  </div>
+
+  <section class="section services-section">
+    <div class="container">
+      <div class="services-grid">
+        {services.map(s => (
+          <article class="service-card">
+            <h2>{s.title}</h2>
+            <p>{s.description}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section stack-section">
+    <div class="container">
+      <div class="stack-inner">
+        <div class="favourite-stack">
+          <p class="stack-label">Favourite stack</p>
+          <div class="stack-pills">
+            {stack.map(t => (
+              <span class="pill pill-accent">{t}</span>
+            ))}
+          </div>
+        </div>
+
+        <div class="tech-list">
+          <p class="stack-label">Favourite technologies</p>
+          <div class="stack-pills">
+            {technologies.map(t => (
+              <span class="pill">{t}</span>
+            ))}
+          </div>
+        </div>
+
+        <div class="cloud-list">
+          <p class="stack-label">Cloud providers</p>
+          <div class="stack-pills">
+            {clouds.map(c => (
+              <span class="pill">{c}</span>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-band">
+    <div class="container cta-band-inner">
+      <h2>Ready to get started?</h2>
+      <a href="/contact" class="btn btn-primary">Get in touch</a>
+    </div>
+  </section>
+
+</Base>
+
+<style>
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+  }
+
+  .service-card {
+    background: var(--color-bg-card);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    padding: 32px;
+    transition: border-color 0.2s, background 0.2s;
+  }
+
+  .service-card:hover {
+    border-color: var(--color-border-hover);
+    background: var(--color-bg-card-hover);
+  }
+
+  .service-card h2 {
+    font-size: 1.1rem;
+    margin-bottom: 12px;
+    color: var(--color-white);
+  }
+
+  .service-card p {
+    font-size: 0.9rem;
+    color: var(--color-text-muted);
+    line-height: 1.7;
+  }
+
+  /* Stack section */
+  .stack-section {
+    border-top: 1px solid var(--color-border);
+  }
+
+  .stack-inner {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+  }
+
+  .stack-label {
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--color-text-dim);
+    margin-bottom: 14px;
+  }
+
+  .stack-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .pill {
+    display: inline-block;
+    padding: 5px 14px;
+    border-radius: 100px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    border: 1px solid var(--color-border);
+    color: var(--color-text-muted);
+    background: var(--color-bg-card);
+    transition: border-color 0.2s, color 0.2s;
+  }
+
+  .pill:hover {
+    border-color: rgba(255, 255, 255, 0.2);
+    color: var(--color-white);
+  }
+
+  .pill-accent {
+    border-color: rgba(101, 44, 145, 0.5);
+    color: #c084f5;
+    background: rgba(101, 44, 145, 0.1);
+  }
+
+  .pill-accent:hover {
+    border-color: rgba(101, 44, 145, 0.9);
+    color: #d8b4fe;
+  }
+
+  /* CTA */
+  .cta-band {
+    border-top: 1px solid var(--color-border);
+    padding: 80px 0;
+    background: linear-gradient(180deg, transparent 0%, rgba(101, 44, 145, 0.05) 100%);
+  }
+
+  .cta-band-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 32px;
+    flex-wrap: wrap;
+  }
+
+  .cta-band h2 {
+    font-size: clamp(1.4rem, 3vw, 2rem);
+  }
+
+  @media (max-width: 600px) {
+    .cta-band-inner {
+      flex-direction: column;
+      text-align: center;
+    }
+  }
+</style>

@@ -1,0 +1,139 @@
+---
+import Base from '../layouts/Base.astro';
+
+const roles = [
+  {
+    title: 'Administrative Assistant',
+    type: 'Part-time',
+    description: 'Support day-to-day operations: scheduling, communication, document management, and keeping things moving. You\'re organised, reliable, and comfortable working asynchronously with a small remote team.',
+  },
+  {
+    title: 'Social Media Representative',
+    type: 'Freelance',
+    description: 'Create and publish content that represents Timeless Relic authentically. Compensation is per post with a bonus for viral content and a possible percentage per sale. You have a feel for what resonates with technical audiences.',
+  },
+  {
+    title: 'Sales',
+    type: 'Commission',
+    description: 'Bring in new clients and build relationships. Compensation is percentage-based per sale — details to be defined based on your experience and approach. You\'re self-directed and know how to have honest conversations about value.',
+  },
+];
+---
+
+<Base title="Careers" description="Open roles at Timeless Relic — join a bootstrapped team building technology that lasts.">
+
+  <div class="page-header">
+    <div class="container">
+      <h1>Join Us</h1>
+      <p>We're a small, intentional team. We look for people who care about the craft.</p>
+    </div>
+  </div>
+
+  <section class="section intro-section">
+    <div class="container">
+      <div class="intro-inner">
+        <p>
+          Timeless Relic is bootstrapped and growing deliberately. We're not chasing headcount — we're looking for people who take their work seriously, communicate well, and want to build things they're proud of. If that sounds like you, we'd love to hear from you.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section roles-section">
+    <div class="container">
+      <h2 class="roles-heading">Open Roles</h2>
+      <div class="roles-list">
+        {roles.map(role => (
+          <article class="role-card">
+            <div class="role-header">
+              <div>
+                <h3>{role.title}</h3>
+                <span class="role-type">{role.type}</span>
+              </div>
+              <a href="/contact" class="btn btn-outline">Get in touch</a>
+            </div>
+            <p class="role-description">{role.description}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+</Base>
+
+<style>
+  .intro-section {
+    border-top: 1px solid var(--color-border);
+    padding-top: 48px;
+    padding-bottom: 48px;
+  }
+
+  .intro-inner {
+    max-width: 640px;
+  }
+
+  .intro-inner p {
+    font-size: 1.05rem;
+    color: var(--color-text-muted);
+    line-height: 1.8;
+  }
+
+  /* Roles */
+  .roles-section {
+    border-top: 1px solid var(--color-border);
+  }
+
+  .roles-heading {
+    font-size: clamp(1.4rem, 3vw, 1.9rem);
+    margin-bottom: 32px;
+  }
+
+  .roles-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .role-card {
+    background: var(--color-bg-card);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    padding: 28px 32px;
+    transition: border-color 0.2s, background 0.2s;
+  }
+
+  .role-card:hover {
+    border-color: var(--color-border-hover);
+    background: var(--color-bg-card-hover);
+  }
+
+  .role-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+  }
+
+  .role-card h3 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+
+  .role-type {
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--color-accent-green);
+  }
+
+  .role-description {
+    font-size: 0.9rem;
+    color: var(--color-text-muted);
+    line-height: 1.7;
+    max-width: 680px;
+  }
+</style>

@@ -1,0 +1,259 @@
+---
+import Base from '../layouts/Base.astro';
+
+const features = [
+  {
+    title: 'Security',
+    description: 'White-hat hacking, security audits, and team training to harden your systems before adversaries find the gaps.',
+    icon: '🔐',
+  },
+  {
+    title: 'Infrastructure',
+    description: 'Resilient, scalable infrastructure design with disaster recovery, IaC, and full observability built in from day one.',
+    icon: '🏗️',
+  },
+  {
+    title: 'Cost Optimisation',
+    description: 'Identify and eliminate waste across cloud spend, tooling, and processes — without sacrificing reliability.',
+    icon: '📉',
+  },
+  {
+    title: 'Automation',
+    description: 'SOPs, playbooks, and automation code that free your team to focus on what only humans can do.',
+    icon: '⚙️',
+  },
+];
+
+const clients = [
+  'skeeled',
+  'secjur',
+  'All Eyes On Me',
+  'Virtsys',
+  'Relíquia Flores',
+  'Clube Nacional de Montanhismo',
+  'Farfetch',
+];
+---
+
+<Base title="Solutions that last" description="Timeless Relic builds and secures infrastructure that stands the test of time.">
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-glow" aria-hidden="true"></div>
+    <div class="container hero-inner">
+      <h1 class="hero-headline">Solutions that last.</h1>
+      <p class="hero-sub">We build and secure infrastructure that stands the test of time.</p>
+      <div class="hero-ctas">
+        <a href="/services" class="btn btn-primary">Our Services</a>
+        <a href="/contact" class="btn btn-outline">Get in touch</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- What we do -->
+  <section class="section what-we-do">
+    <div class="container">
+      <h2 class="section-heading">What we do</h2>
+      <p class="section-sub">Practical expertise across security, infrastructure, and operations.</p>
+      <div class="features-grid">
+        {features.map(f => (
+          <div class="feature-card">
+            <span class="feature-icon" aria-hidden="true">{f.icon}</span>
+            <h3>{f.title}</h3>
+            <p>{f.description}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Clients -->
+  <section class="section clients-section">
+    <div class="container">
+      <p class="clients-label">Companies we've worked with</p>
+      <div class="clients-list">
+        {clients.map(c => (
+          <span class="client-name">{c}</span>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Band -->
+  <section class="cta-band">
+    <div class="container cta-band-inner">
+      <h2>Ready to build something that lasts?</h2>
+      <a href="/contact" class="btn btn-primary">Get in touch</a>
+    </div>
+  </section>
+
+</Base>
+
+<style>
+  /* Hero */
+  .hero {
+    position: relative;
+    padding: 120px 0 100px;
+    overflow: hidden;
+  }
+
+  .hero-glow {
+    position: absolute;
+    top: -200px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 800px;
+    height: 600px;
+    background: radial-gradient(ellipse at center, rgba(101, 44, 145, 0.18) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-inner {
+    position: relative;
+    text-align: center;
+  }
+
+  .hero-headline {
+    font-size: clamp(2.8rem, 8vw, 5.5rem);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    background: linear-gradient(135deg, #ffffff 0%, #b2a7b8 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 20px;
+  }
+
+  .hero-sub {
+    font-size: clamp(1.05rem, 2.5vw, 1.3rem);
+    color: var(--color-text-muted);
+    max-width: 520px;
+    margin: 0 auto 40px;
+  }
+
+  .hero-ctas {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .hero-ctas .btn {
+    padding: 12px 28px;
+    font-size: 0.95rem;
+  }
+
+  /* What we do */
+  .what-we-do {
+    border-top: 1px solid var(--color-border);
+  }
+
+  .section-heading {
+    font-size: clamp(1.6rem, 3vw, 2.2rem);
+    margin-bottom: 12px;
+  }
+
+  .section-sub {
+    color: var(--color-text-muted);
+    font-size: 1.05rem;
+    margin-bottom: 48px;
+  }
+
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+  }
+
+  .feature-card {
+    background: var(--color-bg-card);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    padding: 28px;
+    transition: border-color 0.2s, background 0.2s;
+  }
+
+  .feature-card:hover {
+    border-color: var(--color-border-hover);
+    background: var(--color-bg-card-hover);
+  }
+
+  .feature-icon {
+    font-size: 1.75rem;
+    display: block;
+    margin-bottom: 16px;
+  }
+
+  .feature-card h3 {
+    font-size: 1.05rem;
+    margin-bottom: 10px;
+  }
+
+  .feature-card p {
+    font-size: 0.9rem;
+    color: var(--color-text-muted);
+    line-height: 1.65;
+  }
+
+  /* Clients */
+  .clients-section {
+    border-top: 1px solid var(--color-border);
+    padding: 60px 0;
+  }
+
+  .clients-label {
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--color-text-dim);
+    margin-bottom: 32px;
+    text-align: center;
+  }
+
+  .clients-list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px 28px;
+  }
+
+  .client-name {
+    font-size: 0.95rem;
+    color: var(--color-text-muted);
+    opacity: 0.7;
+    transition: opacity 0.2s, color 0.2s;
+  }
+
+  .client-name:hover {
+    opacity: 1;
+    color: var(--color-white);
+  }
+
+  /* CTA Band */
+  .cta-band {
+    border-top: 1px solid var(--color-border);
+    padding: 80px 0;
+    background: linear-gradient(180deg, transparent 0%, rgba(101, 44, 145, 0.05) 100%);
+  }
+
+  .cta-band-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 32px;
+    flex-wrap: wrap;
+  }
+
+  .cta-band h2 {
+    font-size: clamp(1.4rem, 3vw, 2rem);
+    font-weight: 600;
+  }
+
+  @media (max-width: 600px) {
+    .cta-band-inner {
+      flex-direction: column;
+      text-align: center;
+    }
+  }
+</style>

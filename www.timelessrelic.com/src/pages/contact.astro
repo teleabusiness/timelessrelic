@@ -1,0 +1,213 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base title="Contact" description="Get in touch with Timeless Relic — email, phone, form, or book a call.">
+
+  <div class="page-header">
+    <div class="container">
+      <h1>Contact Us</h1>
+      <p>Have something to ask? Fill up the form or send an email or book a call. If you're feeling nostalgic you can send a physical letter.</p>
+    </div>
+  </div>
+
+  <section class="section contact-section">
+    <div class="container">
+      <div class="contact-grid">
+
+        <div class="contact-details">
+          <h2>Reach out</h2>
+
+          <div class="detail-list">
+            <a href="mailto:hello@timelessrelic.com" class="detail-item">
+              <span class="detail-icon" aria-hidden="true">✉</span>
+              <div>
+                <p class="detail-label">Email</p>
+                <p class="detail-value">hello@timelessrelic.com</p>
+              </div>
+            </a>
+
+            <a href="https://cal.com/timelessrelic/20min" target="_blank" rel="noopener noreferrer" class="detail-item">
+              <span class="detail-icon" aria-hidden="true">📅</span>
+              <div>
+                <p class="detail-label">Book a call</p>
+                <p class="detail-value">cal.com/timelessrelic/20min</p>
+              </div>
+            </a>
+
+            <div class="detail-item detail-item-static">
+              <span class="detail-icon" aria-hidden="true">✉</span>
+              <div>
+                <p class="detail-label">Physical mail</p>
+                <address>
+                  1317 Edgewater Drive, #2177<br />
+                  Orlando, FL 32804
+                </address>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <div class="contact-form-wrapper">
+          <h2>Send a message</h2>
+          <form class="contact-form" action="#" method="POST">
+            <div class="form-field">
+              <label for="name">Name</label>
+              <input type="text" id="name" name="name" placeholder="Your name" required />
+            </div>
+
+            <div class="form-field">
+              <label for="email">Email</label>
+              <input type="email" id="email" name="email" placeholder="you@example.com" required />
+            </div>
+
+            <div class="form-field">
+              <label for="message">Message</label>
+              <textarea id="message" name="message" rows="6" placeholder="What's on your mind?" required></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Send message</button>
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+</Base>
+
+<style>
+  .contact-section {
+    border-top: 1px solid var(--color-border);
+  }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 64px;
+    align-items: start;
+  }
+
+  /* Details */
+  .contact-details h2,
+  .contact-form-wrapper h2 {
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin-bottom: 28px;
+    color: var(--color-white);
+  }
+
+  .detail-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .detail-item {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    padding: 18px;
+    background: var(--color-bg-card);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    color: inherit;
+    text-decoration: none;
+    transition: border-color 0.2s, background 0.2s;
+  }
+
+  .detail-item:hover:not(.detail-item-static) {
+    border-color: var(--color-border-hover);
+    background: var(--color-bg-card-hover);
+  }
+
+  .detail-item-static {
+    cursor: default;
+  }
+
+  .detail-icon {
+    font-size: 1rem;
+    margin-top: 2px;
+    opacity: 0.6;
+    flex-shrink: 0;
+  }
+
+  .detail-label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--color-text-dim);
+    margin-bottom: 4px;
+  }
+
+  .detail-value {
+    font-size: 0.9rem;
+    color: var(--color-text-muted);
+  }
+
+  address {
+    font-style: normal;
+    font-size: 0.9rem;
+    color: var(--color-text-muted);
+    line-height: 1.6;
+  }
+
+  /* Form */
+  .contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+
+  .form-field label {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--color-text-muted);
+  }
+
+  .form-field input,
+  .form-field textarea {
+    background: var(--color-bg-card);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    padding: 11px 14px;
+    font-size: 0.9rem;
+    font-family: var(--font-sans);
+    color: var(--color-white);
+    outline: none;
+    transition: border-color 0.2s;
+    resize: vertical;
+    width: 100%;
+  }
+
+  .form-field input::placeholder,
+  .form-field textarea::placeholder {
+    color: var(--color-text-dim);
+  }
+
+  .form-field input:focus,
+  .form-field textarea:focus {
+    border-color: rgba(101, 44, 145, 0.6);
+    background: var(--color-bg-card-hover);
+  }
+
+  .contact-form .btn {
+    align-self: flex-start;
+    padding: 12px 28px;
+  }
+
+  @media (max-width: 768px) {
+    .contact-grid {
+      grid-template-columns: 1fr;
+      gap: 48px;
+    }
+  }
+</style>
