@@ -7,7 +7,7 @@ const year = new Date().getFullYear();
     <div class="footer-top">
       <div class="footer-brand">
         <a href="/" class="footer-logo" aria-label="Timeless Relic home">
-          <img src="/design/logo-one-line-white.png" alt="Timeless Relic" height="24" />
+          <img src="/design/logo-one-line-color.svg" alt="Timeless Relic" height="22" loading="lazy" />
         </a>
         <p class="footer-tagline">Solutions that last.</p>
       </div>
@@ -44,7 +44,7 @@ const year = new Date().getFullYear();
   footer {
     border-top: 1px solid var(--color-border);
     padding: 60px 0 32px;
-    margin-top: 80px;
+    background: var(--color-bg-surface);
   }
 
   .footer-top {
@@ -56,9 +56,9 @@ const year = new Date().getFullYear();
   }
 
   .footer-logo img {
-    height: 24px;
+    height: 22px;
     width: auto;
-    opacity: 0.85;
+    opacity: 0.9;
     transition: opacity 0.2s;
   }
 
@@ -100,7 +100,7 @@ const year = new Date().getFullYear();
   }
 
   .footer-nav-group a:hover {
-    color: var(--color-white);
+    color: var(--color-text);
   }
 
   .footer-bottom {

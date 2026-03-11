@@ -143,7 +143,8 @@ const team = [
     border: 1px solid var(--color-border);
     border-radius: var(--radius-lg);
     padding: 28px 24px;
-    transition: border-color 0.2s, background 0.2s;
+    box-shadow: var(--card-shadow);
+    transition: box-shadow 0.2s, border-color 0.2s, transform 0.2s;
     display: flex;
     flex-direction: column;
     gap: 16px;
@@ -151,7 +152,8 @@ const team = [
 
   .team-card:hover {
     border-color: var(--color-border-hover);
-    background: var(--color-bg-card-hover);
+    box-shadow: var(--card-shadow-hover);
+    transform: translateY(-2px);
   }
 
   .avatar {

@@ -12,7 +12,7 @@ const currentPath = Astro.url.pathname;
 <nav>
   <div class="nav-inner container">
     <a href="/" class="nav-logo" aria-label="Timeless Relic home">
-      <img src="/design/logo-one-line-white.png" alt="Timeless Relic" height="28" />
+      <img src="/design/logo-one-line-color.svg" alt="Timeless Relic" height="26" />
     </a>
 
     <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
@@ -54,7 +54,7 @@ const currentPath = Astro.url.pathname;
     z-index: 100;
     height: var(--nav-height);
     border-bottom: 1px solid var(--color-border);
-    background: rgba(7, 7, 7, 0.85);
+    background: rgba(248, 247, 250, 0.88);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
   }
@@ -67,7 +67,7 @@ const currentPath = Astro.url.pathname;
   }
 
   .nav-logo img {
-    height: 28px;
+    height: 26px;
     width: auto;
   }
 
@@ -87,7 +87,7 @@ const currentPath = Astro.url.pathname;
 
   .nav-link:hover,
   .nav-link.active {
-    color: var(--color-white);
+    color: var(--color-text);
   }
 
   .nav-cta {
@@ -108,7 +108,7 @@ const currentPath = Astro.url.pathname;
     display: block;
     width: 22px;
     height: 2px;
-    background: var(--color-white);
+    background: var(--color-text);
     border-radius: 2px;
     transition: all 0.2s ease;
   }
