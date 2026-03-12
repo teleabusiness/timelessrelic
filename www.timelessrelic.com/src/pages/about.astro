@@ -2,11 +2,29 @@
 import Base from '../layouts/Base.astro';
 
 const missions = [
-  'Deliver solutions that last — software and hardware built for the long run, not the next funding round.',
-  'Be as good or better than Apple at making software and hardware. Quality is the baseline, not the goal.',
-  'Eventually produce open source high-quality hardware: MP3 players, dumb phones tied to AI, self-driving vehicles, solar punk technology.',
+  'Deliver solutions that last — software and hardware built for the long run.',
+  'Be one of the top software — and later on hardware — companies in the world.',
   'Remain a bootstrapped company. Investors who join us are conscious and abstain from deciding the company\'s future.',
-  'Technology solves a problem. It does not beg for attention.',
+  'Technology solves a problem. It does not beg for attention. When was the last time a pencil or a pen notified you with "You haven\'t written in 3 days".',
+];
+
+const principles = [
+  {
+    heading: 'Fully distributed',
+    body: 'We are a remote and async-first company. Work happens across time zones, on your schedule.',
+  },
+  {
+    heading: 'Deliberate communication',
+    body: 'Transparent and honest — always. We say what we mean, write things down, and communicate with intention.',
+  },
+  {
+    heading: 'Connected across distance',
+    body: 'Fully remote, but we value and enjoy meeting our team and clients in person around the world.',
+  },
+  {
+    heading: 'Growth mindset',
+    body: 'Action over perfection. The company, our team, and our solutions improve over time.',
+  },
 ];
 
 const team = [
@@ -40,6 +58,26 @@ const team = [
               </li>
             ))}
           </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section principles-section">
+    <div class="container">
+      <div class="principles-inner">
+        <div class="principles-left">
+          <h2>Principles we value</h2>
+        </div>
+        <div class="principles-right">
+          <div class="principles-grid">
+            {principles.map(p => (
+              <div class="principle-card">
+                <h3>{p.heading}</h3>
+                <p>{p.body}</p>
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     </div>
@@ -117,6 +155,58 @@ const team = [
 
   .mission-list p {
     font-size: 1rem;
+    color: var(--color-text-muted);
+    line-height: 1.75;
+  }
+
+  /* Principles */
+  .principles-section {
+    border-top: 1px solid var(--color-border);
+  }
+
+  .principles-inner {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 64px;
+    align-items: start;
+  }
+
+  .principles-left h2 {
+    font-size: clamp(1.6rem, 3vw, 2.2rem);
+    position: sticky;
+    top: calc(var(--nav-height) + 24px);
+  }
+
+  .principles-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px;
+  }
+
+  .principle-card {
+    background: var(--color-bg-card);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    padding: 28px;
+    box-shadow: var(--card-shadow);
+    transition: box-shadow 0.2s, border-color 0.2s, transform 0.2s;
+  }
+
+  .principle-card:hover {
+    border-color: var(--color-border-hover);
+    box-shadow: var(--card-shadow-hover);
+    transform: translateY(-2px);
+  }
+
+  .principle-card h3 {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 10px;
+    color: var(--color-text);
+  }
+
+  .principle-card p {
+    font-size: 0.9rem;
     color: var(--color-text-muted);
     line-height: 1.75;
   }
@@ -206,12 +296,14 @@ const team = [
   }
 
   @media (max-width: 680px) {
-    .mission-inner {
+    .mission-inner,
+    .principles-inner {
       grid-template-columns: 1fr;
       gap: 32px;
     }
 
-    .mission-left h2 {
+    .mission-left h2,
+    .principles-left h2 {
       position: static;
     }
   }
