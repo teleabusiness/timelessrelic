@@ -1,7 +1,3 @@
-data "tfe_github_app_installation" "gha_installation" {
-  name = "timelessrelic"
-}
-
 resource "tfe_workspace" "timelessrelic_com" {
   name              = "timelessrelic-com"
   organization      = "timelessrelic"
@@ -16,7 +12,7 @@ resource "tfe_workspace" "timelessrelic_com" {
   vcs_repo {
     identifier                 = "TimelessRelic/timelessrelic"
     branch                     = "main"
-    github_app_installation_id = data.tfe_github_app_installation.gha_installation.id
+    github_app_installation_id = var.github_app_installation_id
   }
 }
 
