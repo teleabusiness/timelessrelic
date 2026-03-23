@@ -57,7 +57,7 @@ resource "cloudflare_record" "apex" {
   zone_id = cloudflare_zone.timelessrelic.id
   name    = "@"
   type    = "CNAME"
-  value   = "${cloudflare_pages_project.site.name}.pages.dev"
+  content   = "${cloudflare_pages_project.site.name}.pages.dev"
   proxied = true
 }
 
@@ -66,7 +66,7 @@ resource "cloudflare_record" "www" {
   zone_id = cloudflare_zone.timelessrelic.id
   name    = "www"
   type    = "CNAME"
-  value   = "timelessrelic.com"
+  content   = "timelessrelic.com"
   proxied = true
 }
 
@@ -101,7 +101,7 @@ resource "cloudflare_record" "mx_primary" {
   zone_id  = cloudflare_zone.timelessrelic.id
   name     = "@"
   type     = "MX"
-  value    = "aspmx1.migadu.com"
+  content    = "aspmx1.migadu.com"
   priority = 10
 }
 
@@ -109,7 +109,7 @@ resource "cloudflare_record" "mx_secondary" {
   zone_id  = cloudflare_zone.timelessrelic.id
   name     = "@"
   type     = "MX"
-  value    = "aspmx2.migadu.com"
+  content    = "aspmx2.migadu.com"
   priority = 20
 }
 
@@ -118,7 +118,7 @@ resource "cloudflare_record" "mx_wildcard_primary" {
   zone_id  = cloudflare_zone.timelessrelic.id
   name     = "*"
   type     = "MX"
-  value    = "aspmx1.migadu.com"
+  content    = "aspmx1.migadu.com"
   priority = 10
 }
 
@@ -126,7 +126,7 @@ resource "cloudflare_record" "mx_wildcard_secondary" {
   zone_id  = cloudflare_zone.timelessrelic.id
   name     = "*"
   type     = "MX"
-  value    = "aspmx2.migadu.com"
+  content    = "aspmx2.migadu.com"
   priority = 20
 }
 
@@ -136,21 +136,21 @@ resource "cloudflare_record" "migadu_verify" {
   zone_id = cloudflare_zone.timelessrelic.id
   name    = "@"
   type    = "TXT"
-  value   = "hosted-email-verify=1r4cba9q"
+  content   = "hosted-email-verify=1r4cba9q"
 }
 
 resource "cloudflare_record" "spf" {
   zone_id = cloudflare_zone.timelessrelic.id
   name    = "@"
   type    = "TXT"
-  value   = "v=spf1 include:spf.migadu.com -all"
+  content   = "v=spf1 include:spf.migadu.com -all"
 }
 
 resource "cloudflare_record" "dmarc" {
   zone_id = cloudflare_zone.timelessrelic.id
   name    = "_dmarc"
   type    = "TXT"
-  value   = "v=DMARC1; p=quarantine;"
+  content   = "v=DMARC1; p=quarantine;"
 }
 
 # ─── DNS — Migadu DKIM ───────────────────────────────────────────────────────
@@ -159,21 +159,21 @@ resource "cloudflare_record" "dkim_key1" {
   zone_id = cloudflare_zone.timelessrelic.id
   name    = "key1._domainkey"
   type    = "CNAME"
-  value   = "key1.timelessrelic.com._domainkey.migadu.com"
+  content   = "key1.timelessrelic.com._domainkey.migadu.com"
 }
 
 resource "cloudflare_record" "dkim_key2" {
   zone_id = cloudflare_zone.timelessrelic.id
   name    = "key2._domainkey"
   type    = "CNAME"
-  value   = "key2.timelessrelic.com._domainkey.migadu.com"
+  content   = "key2.timelessrelic.com._domainkey.migadu.com"
 }
 
 resource "cloudflare_record" "dkim_key3" {
   zone_id = cloudflare_zone.timelessrelic.id
   name    = "key3._domainkey"
   type    = "CNAME"
-  value   = "key3.timelessrelic.com._domainkey.migadu.com"
+  content   = "key3.timelessrelic.com._domainkey.migadu.com"
 }
 
 # ─── DNS — Migadu Autoconfig ─────────────────────────────────────────────────
@@ -183,7 +183,7 @@ resource "cloudflare_record" "autoconfig" {
   zone_id = cloudflare_zone.timelessrelic.id
   name    = "autoconfig"
   type    = "CNAME"
-  value   = "autoconfig.migadu.com"
+  content   = "autoconfig.migadu.com"
 }
 
 # Outlook autodiscovery.
