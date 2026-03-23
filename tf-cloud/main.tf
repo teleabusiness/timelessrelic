@@ -1,8 +1,5 @@
-# Look up the GitHub OAuth connection already configured in the TFC organization.
-# Prerequisite: connect GitHub in TFC at Settings → Version Control → Providers.
-data "tfe_oauth_client" "github" {
-  organization     = "timelessrelic"
-  service_provider = "github"
+data "tfe_github_app_installation" "gha_installation" {
+  name = "timelessrelic"
 }
 
 resource "tfe_workspace" "timelessrelic_com" {
@@ -17,9 +14,9 @@ resource "tfe_workspace" "timelessrelic_com" {
   trigger_patterns = ["timelessrelic.com/terraform/**"]
 
   vcs_repo {
-    identifier     = "TimelessRelic/timelessrelic"
-    branch         = "main"
-    oauth_token_id = data.tfe_oauth_client.github.oauth_token_id
+    identifier                 = "TimelessRelic/timelessrelic"
+    branch                     = "main"
+    github_app_installation_id = data.tfe_github_app_installation.gha_installation.id
   }
 }
 
