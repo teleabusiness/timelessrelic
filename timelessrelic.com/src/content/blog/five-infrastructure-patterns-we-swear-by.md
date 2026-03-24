@@ -3,8 +3,10 @@ title: "5 Infrastructure Patterns We Swear By"
 description: "After years of building systems that need to survive 3am incidents, these are the patterns we keep coming back to."
 pubDate: 2026-02-10
 category: guides
-author: "The Timeless Relic Team"
+author: "Placeholder"
 ---
+
+**THIS IS A PLACEHOLDER**
 
 Infrastructure design is full of tradeoffs. The patterns below aren't universal laws — they're things that have worked well for us across many different client environments. Take what's useful, leave what isn't.
 

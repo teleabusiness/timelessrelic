@@ -3,8 +3,10 @@ title: "Welcome to Tales from Timeless Relic"
 description: "Introducing our blog — a place where we share what we've learned building, securing, and maintaining infrastructure that lasts."
 pubDate: 2026-01-15
 category: announcements
-author: "The Timeless Relic Team"
+author: "Placeholder"
 ---
+
+**THIS IS A PLACEHOLDER**
 
 We've been quietly doing this work for a while now. Building infrastructure, locking things down, automating the tedious parts, making sure systems still work at 3am when nobody wants to be dealing with them. And along the way, we've accumulated a lot of opinions.
 
