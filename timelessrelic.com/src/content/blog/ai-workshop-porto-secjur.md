@@ -2,7 +2,7 @@
 title: "Reverse Prompting and SECJUR AI Workshop"
 description: "Just arrived to Porto from Lisbon for an intensive AI workshop with SECJUR. Here's what we covered — and what I picked up along the way."
 pubDate: 2026-03-31
-category: announcements
+category: guides
 author: "Miguel Carneiro"
 ---
 
