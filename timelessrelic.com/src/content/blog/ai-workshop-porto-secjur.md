@@ -22,7 +22,9 @@ A lot of people in the room already knew they got better results when they let t
 
 ## A Trick from Carolina Stürmer
 
-[Carolina Stürmer](https://www.linkedin.com/in/carolinasturmer/) shared something clever: when working with Claude, ask it to use `AskUserQuestion`. It keeps the back-and-forth focused, answers come faster, and it even works well on mobile.
+[Carolina Stürmer](https://www.linkedin.com/in/carolinasturmer/) shared something clever: when working with Claude, ask it to use `AskUserQuestion`. It keeps the back-and-forth focused, answers come faster, and it works well across Claude CLI, mobile, and Claude Desktop.
+
+Sad Gemini and Kagi Assistant — others just don't have this.
 
 Well done, Anthropic.
 
