@@ -20,7 +20,7 @@ Some people already knew that they got better results when the AI LLMs ask quest
 
 A nice trick that I learned from [Carolina Stürmer](https://www.linkedin.com/in/carolinasturmer/) is to ask Claude to use `AskUserQuestion`. It helps going back and forth in the questions, answering them faster, and it works well across Claude CLI, mobile, and Claude Desktop.
 
-Sad Gemini, Kagi Assistant — others just don't have this.
+Sadly Gemini, Kagi Assistant and others don't provide this yet.
 
 Well done, Anthropic.
 
