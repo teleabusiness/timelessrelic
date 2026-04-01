@@ -28,8 +28,4 @@ Well done, Anthropic.
 
 ---
 
-It was a good day. The team at SECJUR is serious about this — not experimenting for the sake of it, but actually trying to change how they work. That's the right attitude.
-
-More soon.
-
 — Miguel Carneiro
