@@ -1,6 +1,6 @@
 ---
 title: "Reverse Prompting and SECJUR AI Workshop"
-description: "Just arrived from Lisbon to Porto for an intensive AI workshop with SECJUR. Here's what we covered — and what I picked up along the way."
+description: "Just arrived to Porto from Lisbon for an intensive AI workshop with SECJUR. Here's what we covered — and what I picked up along the way."
 pubDate: 2026-03-31
 category: announcements
 author: "Miguel Carneiro"
@@ -8,26 +8,20 @@ author: "Miguel Carneiro"
 
 ![The SECJUR AI workshop in Porto](/design/IMG_8583.jpg)
 
-Just arrived to Porto from Lisbon. Got an invitation to run an intensive AI workshop for the team at [SECJUR](https://secjur.com) — a full day focused on one thing: using AI to get rid of the work that machines should be doing.
-
-That's a priority for them right now. Same for us at Timeless Relic. Automate the toil, automate the boring, and let humans do the work that actually needs a human — or the repetitive stuff if they genuinely want it.
+Just arrived to Porto from Lisbon. Got an invitation to a very intensive workshop on AI from [SECJUR](https://secjur.com). Using AI to automate toil and boring work is a priority now for this company. Same for Timeless Relic, automate the work that can be done by machines and let humans do the humane work (or the repetitive work if they feel like it).
 
 ## Reverse Prompting
 
-One of the things I taught was Reverse Prompting — a technique I picked up from [Dan Martell](https://www.danmartell.com/).
+One of the things I taught was Reverse Prompting, that I learned from [Dan Martell](https://www.danmartell.com/).
 
-The idea is simple: before asking an LLM to do something, you first ask it to ask *you* questions. Let it figure out what it needs to know before diving in. It's essentially forcing a planning phase before execution.
-
-A lot of people in the room already knew they got better results when they let the AI ask questions first. We just didn't have a name for it, and we weren't doing it deliberately. Once you do it deliberately you get even better results.
+Some people already knew that they got better results when the AI LLMs ask questions before starting, the planning phase. We just didn't have a name for it, and we weren't doing it deliberately. Once you do it deliberately you get even better results.
 
 ## A Trick from Carolina Stürmer
 
-[Carolina Stürmer](https://www.linkedin.com/in/carolinasturmer/) shared something clever: when working with Claude, ask it to use `AskUserQuestion`. It keeps the back-and-forth focused, answers come faster, and it works well across Claude CLI, mobile, and Claude Desktop.
+A nice trick that I learned from [Carolina Stürmer](https://www.linkedin.com/in/carolinasturmer/) is to ask Claude to use `AskUserQuestion`. It helps going back and forth in the questions, answering them faster, and it works well across Claude CLI, mobile, and Claude Desktop.
 
-Sad Gemini and Kagi Assistant — others just don't have this.
+Sad Gemini, Kagi Assistant — others just don't have this.
 
 Well done, Anthropic.
-
----
 
 — Miguel Carneiro
