@@ -18,7 +18,7 @@ One of the things I taught was Reverse Prompting — a technique I picked up fro
 
 The idea is simple: before asking an LLM to do something, you first ask it to ask *you* questions. Let it figure out what it needs to know before diving in. It's essentially forcing a planning phase before execution.
 
-A lot of people in the room already knew they got better results when they let the AI ask questions first. They just didn't have a name for it, and they weren't doing it deliberately. Once you name it and make it intentional, it changes how you work with these tools.
+A lot of people in the room already knew they got better results when they let the AI ask questions first. We just didn't have a name for it, and we weren't doing it deliberately. Once you do it deliberately you get even better results.
 
 ## A Trick from Carolina Stürmer
 
