@@ -1,0 +1,9 @@
+---
+const clients = ['skeeled', 'secjur', 'All Eyes On Me', 'Virtsys', 'Relíquia Flores', 'Clube Nacional de Montanhismo', 'Farfetch'];
+---
+<div class="marquee">
+  <p class="marquee-label">Companies we've worked with</p>
+  <div class="track" id="track">
+    {clients.map((c) => <span>{c}</span>)}
+  </div>
+</div>

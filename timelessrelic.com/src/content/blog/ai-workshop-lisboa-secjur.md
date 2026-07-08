@@ -1,12 +1,12 @@
 ---
 title: "Reverse Prompting and SECJUR AI Workshop"
 description: "Just arrived to Porto from Lisbon for an intensive AI workshop with SECJUR. Here's what we covered — and what I picked up along the way."
-pubDate: 2026-03-31
-category: guides
+date: 2026-03-31
+category: "Guides"
 author: "Miguel Carneiro"
 ---
 
-![The SECJUR AI workshop in Porto](/design/IMG_8583.jpg)
+![The SECJUR AI workshop in Porto](/blog/secjur-ai-workshop.jpg)
 
 Just arrived to Porto from Lisbon. Got an invitation to a very intensive workshop on AI from [SECJUR](https://secjur.com). Using AI to automate toil and boring work is a priority now for this company. Same for Timeless Relic, automate the work that can be done by machines and let humans do the humane work (or the repetitive work if they feel like it).
 

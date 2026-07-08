@@ -1,310 +1,58 @@
 ---
-import Base from '../layouts/Base.astro';
-
-const missions = [
-  'Deliver solutions that last — software and hardware built for the long run.',
-  'Be one of the top software — and later on hardware — companies in the world.',
-  'Remain a bootstrapped company. Investors who join us are conscious and abstain from deciding the company\'s future.',
-  'Technology solves a problem. It does not beg for attention. When was the last time a pencil or a pen notified you with "You haven\'t written in 3 days".',
-];
-
-const principles = [
-  {
-    heading: 'Fully distributed',
-    body: 'We are a remote and async-first company. Work happens across time zones, on your schedule.',
-  },
-  {
-    heading: 'Deliberate communication',
-    body: 'Transparent and honest — always. We say what we mean, write things down, and communicate with intention.',
-  },
-  {
-    heading: 'Connected across distance',
-    body: 'Fully remote, but we value and enjoy meeting our team and clients in person around the world.',
-  },
-  {
-    heading: 'Growth mindset',
-    body: 'Action over perfection. The company, our team, and our solutions improve over time.',
-  },
-];
-
-const team = [
-  { name: 'Team Member', role: 'Placeholder' },
-  { name: 'Team Member', role: 'Placeholder' },
-  { name: 'Team Member', role: 'Placeholder' },
-];
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Marquee from '../components/Marquee.astro';
 ---
-
-<Base title="About" description="About Timeless Relic — our mission, values, and team.">
-
-  <div class="page-header">
-    <div class="container">
-      <h1>About Us</h1>
-      <p>A bootstrapped technology company building things meant to endure.</p>
-    </div>
-  </div>
-
-  <section class="section mission-section">
-    <div class="container">
-      <div class="mission-inner">
-        <div class="mission-left">
-          <h2>Our Mission</h2>
-        </div>
-        <div class="mission-right">
-          <ul class="mission-list">
-            {missions.map(m => (
-              <li>
-                <span class="mission-dot" aria-hidden="true"></span>
-                <p>{m}</p>
-              </li>
-            ))}
-          </ul>
-        </div>
+<BaseLayout
+  title="About — Timeless Relic"
+  active="about"
+  description="Who we are: a small infrastructure and security consultancy that builds systems meant to outlast us."
+>
+  <main>
+    <header class="page-hero">
+      <div class="hero-glow"></div>
+      <div class="container">
+        <span class="eyebrow reveal">About</span>
+        <h1 class="split">We build things <em>meant to outlast us.</em></h1>
+        <p class="lead reveal d2">Timeless Relic is a small consultancy for teams who treat their infrastructure as something to be proud of, not something to apologise for.</p>
       </div>
-    </div>
-  </section>
+    </header>
 
-  <section class="section principles-section">
-    <div class="container">
-      <div class="principles-inner">
-        <div class="principles-left">
-          <h2>Principles we value</h2>
-        </div>
-        <div class="principles-right">
-          <div class="principles-grid">
-            {principles.map(p => (
-              <div class="principle-card">
-                <h3>{p.heading}</h3>
-                <p>{p.body}</p>
-              </div>
-            ))}
+    <section class="block">
+      <div class="container">
+        <div class="story">
+          <p class="big reveal">We started Timeless Relic because too much good engineering quietly rots. Systems get built in a rush, the people who understood them leave, and what's left is fragile, expensive and frightening to touch.</p>
+          <div class="body reveal d1">
+            <p>We do the opposite. We design infrastructure and security that other people can still understand and run years later, when we are long out of the picture. That means clear documentation, sensible defaults and decisions you can actually trace back to a reason.</p>
+            <p>We are deliberately small. You work directly with the people doing the work, not a rotating cast of account managers. We say no to projects we cannot do well, and we tell you the unglamorous truth when that is what you need to hear.</p>
+            <p>Most of our work is quiet by design. The clients we are proudest of are the ones who stopped having incidents and barely noticed it happen.</p>
+            <p class="sig">— The Timeless Relic team</p>
           </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  {/* <section class="section team-section">
-    <div class="container">
-      <h2 class="team-heading">The Team</h2>
-      <div class="team-grid">
-        {team.map(member => (
-          <div class="team-card">
-            <div class="avatar" aria-hidden="true"></div>
-            <div class="team-info">
-              <p class="team-name">{member.name}</p>
-              <p class="team-role">{member.role}</p>
-            </div>
-          </div>
-        ))}
-
-        <a href="https://coati.dev" target="_blank" rel="noopener noreferrer" class="team-card team-card-coati">
-          <div class="avatar avatar-coati" aria-hidden="true">
-            <img src="/design/coati-mascot.png" alt="Coati mascot" />
-          </div>
-          <div class="team-info">
-            <p class="team-name">Coati</p>
-            <p class="team-role">Mascot Developer — coati.dev</p>
-          </div>
-          <span class="external-badge">↗</span>
-        </a>
+    <section class="block dark">
+      <div class="container">
+        <div class="head reveal">
+          <span class="eyebrow">What we value</span>
+          <h2 class="split">The standards we <em>hold ourselves to.</em></h2>
+        </div>
+        <div class="steps">
+          <div class="step reveal d1"><div class="k">01</div><h4>Honesty over polish</h4><p>We would rather lose a pitch than oversell a fix. You always get the real picture of what is at risk.</p></div>
+          <div class="step reveal d2"><div class="k">02</div><h4>Ownership you keep</h4><p>Everything we build is yours to run. No proprietary lock-in, no dependency on us to keep the lights on.</p></div>
+          <div class="step reveal d3"><div class="k">03</div><h4>Craft, not theatre</h4><p>No dashboards for the sake of dashboards. We measure ourselves on whether the thing actually holds up.</p></div>
+        </div>
       </div>
-    </div>
-  </section> */}
+    </section>
 
-</Base>
+    <Marquee />
 
-<style>
-  /* Mission */
-  .mission-section {
-    border-top: 1px solid var(--color-border);
-  }
-
-  .mission-inner {
-    display: grid;
-    grid-template-columns: 1fr 2fr;
-    gap: 64px;
-    align-items: start;
-  }
-
-  .mission-left h2 {
-    font-size: clamp(1.6rem, 3vw, 2.2rem);
-    position: sticky;
-    top: calc(var(--nav-height) + 24px);
-  }
-
-  .mission-list {
-    display: flex;
-    flex-direction: column;
-    gap: 28px;
-  }
-
-  .mission-list li {
-    display: flex;
-    gap: 16px;
-    align-items: flex-start;
-  }
-
-  .mission-dot {
-    flex-shrink: 0;
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: var(--color-primary);
-    margin-top: 9px;
-  }
-
-  .mission-list p {
-    font-size: 1rem;
-    color: var(--color-text-muted);
-    line-height: 1.75;
-  }
-
-  /* Principles */
-  .principles-section {
-    border-top: 1px solid var(--color-border);
-  }
-
-  .principles-inner {
-    display: grid;
-    grid-template-columns: 1fr 2fr;
-    gap: 64px;
-    align-items: start;
-  }
-
-  .principles-left h2 {
-    font-size: clamp(1.6rem, 3vw, 2.2rem);
-    position: sticky;
-    top: calc(var(--nav-height) + 24px);
-  }
-
-  .principles-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-    gap: 16px;
-  }
-
-  .principle-card {
-    background: var(--color-bg-card);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-lg);
-    padding: 28px;
-    box-shadow: var(--card-shadow);
-    transition: box-shadow 0.2s, border-color 0.2s, transform 0.2s;
-  }
-
-  .principle-card:hover {
-    border-color: var(--color-border-hover);
-    box-shadow: var(--card-shadow-hover);
-    transform: translateY(-2px);
-  }
-
-  .principle-card h3 {
-    font-size: 1rem;
-    font-weight: 600;
-    margin-bottom: 10px;
-    color: var(--color-text);
-  }
-
-  .principle-card p {
-    font-size: 0.9rem;
-    color: var(--color-text-muted);
-    line-height: 1.75;
-  }
-
-  /* Team */
-  .team-section {
-    border-top: 1px solid var(--color-border);
-  }
-
-  .team-heading {
-    font-size: clamp(1.6rem, 3vw, 2.2rem);
-    margin-bottom: 40px;
-  }
-
-  .team-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-    gap: 20px;
-  }
-
-  .team-card {
-    position: relative;
-    background: var(--color-bg-card);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-lg);
-    padding: 28px 24px;
-    box-shadow: var(--card-shadow);
-    transition: box-shadow 0.2s, border-color 0.2s, transform 0.2s;
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-  }
-
-  .team-card:hover {
-    border-color: var(--color-border-hover);
-    box-shadow: var(--card-shadow-hover);
-    transform: translateY(-2px);
-  }
-
-  .avatar {
-    width: 60px;
-    height: 60px;
-    border-radius: 50%;
-    background: linear-gradient(135deg, var(--color-dark-neutral), var(--color-bg-surface));
-    border: 1px solid var(--color-border);
-  }
-
-  .avatar-coati {
-    overflow: hidden;
-    background: linear-gradient(135deg, rgba(0, 92, 78, 0.3), rgba(0, 146, 126, 0.15));
-    border-color: rgba(0, 146, 126, 0.3);
-  }
-
-  .avatar-coati img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
-
-  .team-name {
-    font-size: 0.95rem;
-    font-weight: 600;
-    margin-bottom: 2px;
-  }
-
-  .team-role {
-    font-size: 0.82rem;
-    color: var(--color-text-muted);
-  }
-
-  .team-card-coati {
-    border-color: rgba(0, 146, 126, 0.2);
-    text-decoration: none;
-    color: inherit;
-  }
-
-  .team-card-coati:hover {
-    border-color: rgba(0, 146, 126, 0.5);
-  }
-
-  .external-badge {
-    position: absolute;
-    top: 16px;
-    right: 16px;
-    font-size: 0.75rem;
-    color: var(--color-text-dim);
-  }
-
-  @media (max-width: 680px) {
-    .mission-inner,
-    .principles-inner {
-      grid-template-columns: 1fr;
-      gap: 32px;
-    }
-
-    .mission-left h2,
-    .principles-left h2 {
-      position: static;
-    }
-  }
-</style>
+    <section class="cta">
+      <div class="container reveal">
+        <h2 class="split">Want to know if we're <em>a fit?</em></h2>
+        <p>Tell us what's keeping you up at night. We'll be honest about whether we can help.</p>
+        <a href="/contact" class="btn btn-primary">Get in touch <span class="arrow">↗</span></a>
+      </div>
+    </section>
+  </main>
+</BaseLayout>

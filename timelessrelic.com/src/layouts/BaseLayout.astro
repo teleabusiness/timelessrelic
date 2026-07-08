@@ -1,0 +1,156 @@
+---
+import '../styles/global.css';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+
+interface Props {
+  title: string;
+  description?: string;
+  active?: string;
+}
+const {
+  title,
+  description = 'Timeless Relic builds and secures infrastructure that stands the test of time. Security, infrastructure, cost optimisation and automation consulting.',
+  active = '',
+} = Astro.props;
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+  <link rel="alternate" type="application/rss+xml" title="Tales from Timeless Relic" href="/rss.xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,400;1,9..144,400;1,9..144,500&display=swap" rel="stylesheet" />
+</head>
+<body class="no-js">
+  <div class="progress" id="prog" aria-hidden="true"></div>
+  <Nav active={active} />
+  <slot />
+  <Footer />
+
+  <script>
+    document.body.classList.remove('no-js');
+    const reduce = matchMedia('(prefers-reduced-motion:reduce)').matches;
+    const fine = matchMedia('(hover:hover) and (pointer:fine)').matches;
+    const $ = (s: string, r: ParentNode = document) => r.querySelector(s);
+    const $$ = (s: string, r: ParentNode = document) => [...r.querySelectorAll(s)];
+
+    // nav scroll state + progress bar
+    const nav = $('#nav');
+    const prog = $('#prog') as HTMLElement | null;
+    function onScroll() {
+      const y = scrollY;
+      if (nav) nav.classList.toggle('scrolled', y > 30);
+      if (prog) {
+        const h = document.documentElement.scrollHeight - innerHeight;
+        prog.style.transform = 'scaleX(' + (h > 0 ? Math.min(y / h, 1) : 0) + ')';
+      }
+    }
+    addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    // mobile menu
+    const toggle = $('#toggle'), links = $('#links');
+    if (toggle && links) {
+      toggle.addEventListener('click', () => links.classList.toggle('open'));
+      $$('a', links).forEach((a) => a.addEventListener('click', () => links.classList.remove('open')));
+    }
+
+    // seamless marquee
+    const track = $('#track');
+    if (track) track.innerHTML += track.innerHTML;
+
+    // split headings into animated words
+    $$('.split').forEach((el) => {
+      const nodes = [...el.childNodes];
+      el.innerHTML = '';
+      let i = 0;
+      const make = (content: Node | string, isEl: boolean) => {
+        const w = document.createElement('span'); w.className = 'word';
+        const inner = document.createElement('span'); inner.className = 'word-i';
+        inner.style.transitionDelay = (i * 0.06) + 's';
+        if (isEl) inner.appendChild(content as Node); else inner.textContent = content as string;
+        w.appendChild(inner); el.appendChild(w); el.appendChild(document.createTextNode(' '));
+        i++;
+      };
+      nodes.forEach((n) => {
+        if (n.nodeName === 'BR') { el.appendChild(document.createElement('br')); return; }
+        if (n.nodeType === 3) { (n.textContent || '').split(/\s+/).filter(Boolean).forEach((wd) => make(wd, false)); }
+        else { make(n, true); }
+      });
+    });
+
+    // scroll reveals + split triggers
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: .16, rootMargin: '0px 0px -8% 0px' });
+    $$('.reveal, .split').forEach((el) => io.observe(el));
+
+    // hero parallax + relic drift
+    if (!reduce) {
+      const relic = $('.hero-relic') as HTMLElement | null;
+      const glow = $('.hero-glow') as HTMLElement | null;
+      if (relic || glow) {
+        let tmx = 0, tmy = 0, cmx = 0, cmy = 0;
+        addEventListener('mousemove', (e) => { tmx = e.clientX / innerWidth - 0.5; tmy = e.clientY / innerHeight - 0.5; });
+        (function loop(t: number) {
+          cmx += (tmx - cmx) * 0.06; cmy += (tmy - cmy) * 0.06;
+          const y = scrollY;
+          if (y < innerHeight) {
+            if (relic) {
+              const bob = Math.sin(t / 1400) * 14;
+              relic.style.transform = 'translate(' + (cmx * -40) + 'px,' + (cmy * -30 + bob + y * 0.06) + 'px) rotate(' + (y * 0.05 + t / 120) + 'deg)';
+            }
+            if (glow) glow.style.transform = 'translate(' + (cmx * 50) + 'px,' + (cmy * 40) + 'px)';
+          }
+          requestAnimationFrame(loop);
+        })(0);
+      }
+    }
+
+    // magnetic buttons + card tilt
+    if (fine && !reduce) {
+      $$('.btn').forEach((btn) => {
+        const b = btn as HTMLElement;
+        b.addEventListener('mousemove', (e) => {
+          const r = b.getBoundingClientRect();
+          const x = (e as MouseEvent).clientX - r.left - r.width / 2, y = (e as MouseEvent).clientY - r.top - r.height / 2;
+          b.style.transition = 'transform .15s ease-out';
+          b.style.transform = 'translate(' + (x * 0.3) + 'px,' + (y * 0.3 - 2) + 'px)';
+        });
+        b.addEventListener('mouseleave', () => { b.style.transition = ''; b.style.transform = ''; });
+      });
+      $$('.card.tilt').forEach((card) => {
+        const c = card as HTMLElement;
+        c.addEventListener('mousemove', (e) => {
+          const r = c.getBoundingClientRect();
+          const px = ((e as MouseEvent).clientX - r.left) / r.width - 0.5, py = ((e as MouseEvent).clientY - r.top) / r.height - 0.5;
+          c.style.transform = 'perspective(900px) rotateY(' + (px * 6) + 'deg) rotateX(' + (-py * 6) + 'deg) translateY(-6px)';
+        });
+        c.addEventListener('mouseleave', () => { c.style.transform = ''; });
+      });
+    }
+
+    // contact form -> opens mail client (no backend)
+    const form = $('#contact-form') as HTMLFormElement | null;
+    if (form) {
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const data = new FormData(form);
+        const name = String(data.get('name') || '').trim();
+        const email = String(data.get('email') || '').trim();
+        const msg = String(data.get('message') || '').trim();
+        const body = encodeURIComponent(msg + '\n\n— ' + name + (email ? ' (' + email + ')' : ''));
+        const subject = encodeURIComponent('New enquiry from ' + (name || 'the website'));
+        location.href = 'mailto:contact@timelessrelic.com?subject=' + subject + '&body=' + body;
+      });
+    }
+  </script>
+</body>
+</html>

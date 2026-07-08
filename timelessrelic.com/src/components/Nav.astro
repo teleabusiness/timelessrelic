@@ -1,149 +1,34 @@
 ---
-const navLinks = [
-  { label: 'Services', href: '/services' },
-  { label: 'About', href: '/about' },
-  { label: 'Blog', href: '/blog' },
+import Relic from './Relic.astro';
+interface Props { active?: string }
+const { active = '' } = Astro.props;
+const links = [
+  { href: '/services', label: 'Services', key: 'services' },
+  { href: '/about', label: 'About', key: 'about' },
+  { href: '/careers', label: 'Careers', key: 'careers' },
+  { href: '/blog', label: 'Blog', key: 'blog' },
 ];
-
-const currentPath = Astro.url.pathname;
 ---
-
-<nav>
-  <div class="nav-inner container">
-    <a href="/" class="nav-logo" aria-label="Timeless Relic home">
-      <img src="/design/logo-one-line-color.svg" alt="Timeless Relic" height="26" />
+<nav id="nav">
+  <div class="container nav-inner">
+    <a href="/" class="brand" aria-label="Timeless Relic home">
+      <Relic />
+      <span>Timeless Relic</span>
     </a>
-
-    <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
-      <span></span>
-      <span></span>
-      <span></span>
-    </button>
-
-    <div class="nav-links" id="nav-links">
-      {navLinks.map(link => (
+    <button class="nav-toggle" id="toggle" aria-label="Menu"><span></span><span></span><span></span></button>
+    <div class="nav-links" id="links">
+      {links.map((l) => (
         <a
-          href={link.href}
-          class:list={['nav-link', { active: !link.external && currentPath.startsWith(link.href) }]}
-          {...(link.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-        >
-          {link.label}
-        </a>
+          href={l.href}
+          class={`link${active === l.key ? ' active' : ''}`}
+          aria-current={active === l.key ? 'page' : undefined}
+        >{l.label}</a>
       ))}
-      <a href="/contact" class="btn btn-primary nav-cta">Contact</a>
+      <a
+        href="/contact"
+        class={`btn btn-primary${active === 'contact' ? ' active' : ''}`}
+        aria-current={active === 'contact' ? 'page' : undefined}
+      >Contact <span class="arrow">↗</span></a>
     </div>
   </div>
 </nav>
-
-<script>
-  const toggle = document.getElementById('nav-toggle');
-  const links = document.getElementById('nav-links');
-  toggle?.addEventListener('click', () => {
-    const open = links?.classList.toggle('open');
-    toggle.setAttribute('aria-expanded', String(open));
-  });
-</script>
-
-<style>
-  nav {
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    z-index: 100;
-    height: var(--nav-height);
-    border-bottom: 1px solid var(--color-border);
-    background: rgba(248, 247, 250, 0.88);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-  }
-
-  .nav-inner {
-    height: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-  }
-
-  .nav-logo img {
-    height: 26px;
-    width: auto;
-  }
-
-  .nav-links {
-    display: flex;
-    align-items: center;
-    gap: 4px;
-  }
-
-  .nav-link {
-    padding: 6px 12px;
-    border-radius: var(--radius-sm);
-    font-size: 0.9rem;
-    color: var(--color-text-muted);
-    transition: color 0.2s ease;
-  }
-
-  .nav-link:hover,
-  .nav-link.active {
-    color: var(--color-text);
-  }
-
-  .nav-cta {
-    margin-left: 8px;
-  }
-
-  .nav-toggle {
-    display: none;
-    flex-direction: column;
-    gap: 5px;
-    padding: 4px;
-    background: none;
-    border: none;
-    cursor: pointer;
-  }
-
-  .nav-toggle span {
-    display: block;
-    width: 22px;
-    height: 2px;
-    background: var(--color-text);
-    border-radius: 2px;
-    transition: all 0.2s ease;
-  }
-
-  @media (max-width: 680px) {
-    .nav-toggle {
-      display: flex;
-    }
-
-    .nav-links {
-      display: none;
-      position: absolute;
-      top: var(--nav-height);
-      left: 0;
-      right: 0;
-      flex-direction: column;
-      align-items: stretch;
-      padding: 16px 24px 24px;
-      background: var(--color-bg-surface);
-      border-bottom: 1px solid var(--color-border);
-      gap: 4px;
-    }
-
-    .nav-links.open {
-      display: flex;
-    }
-
-    .nav-link {
-      padding: 10px 12px;
-      font-size: 1rem;
-    }
-
-    .nav-cta {
-      margin-left: 0;
-      margin-top: 8px;
-      justify-content: center;
-    }
-  }
-</style>

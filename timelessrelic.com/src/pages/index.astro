@@ -1,418 +1,120 @@
 ---
-import Base from '../layouts/Base.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Relic from '../components/Relic.astro';
+import Marquee from '../components/Marquee.astro';
 
-const features = [
-  {
-    title: 'Security',
-    description: 'White-hat hacking, security audits, and team training to harden your systems before adversaries find the gaps.',
-    icon: '🔐',
-  },
-  {
-    title: 'Infrastructure',
-    description: 'Resilient, scalable infrastructure design with disaster recovery, IaC, and full observability.',
-    icon: '🏗️',
-  },
-  {
-    title: 'Cost Optimisation',
-    description: 'Identify and eliminate waste across cloud spend, tooling, and processes — without sacrificing reliability.',
-    icon: '📉',
-  },
-  {
-    title: 'Automation',
-    description: 'SOPs, playbooks, and automation code that free your team to focus on what only humans can do.',
-    icon: '⚙️',
-  },
-];
-
-const clients = [
-  'skeeled', 'secjur', 'All Eyes On Me', 'Virtsys',
-  'Relíquia Flores', 'Clube Nacional de Montanhismo', 'Farfetch',
-];
-
-const testimonials = [
-  {
-    quote: 'Timeless Relic found vulnerabilities in our infrastructure that our internal team had missed for months. The audit report was actionable and clear — no fluff, just findings and fixes.',
-    name: 'Engineering Lead',
-    company: 'Company 1',
-  },
-  {
-    quote: 'They redesigned our cloud setup from the ground up. Alert fatigue went from constant noise to meaningful signals. The team could finally sleep again.',
-    name: 'CTO',
-    company: 'Company 2',
-  },
-  {
-    quote: 'What I appreciated most was how direct and honest they were. No overselling, no hand-waving — just solid work and clear communication throughout.',
-    name: 'Founder',
-    company: 'Company 3',
-  },
+const services = [
+  { n: '01', href: '/services#security', title: 'Security', text: 'White-hat hacking, security audits, and team training to harden your systems before adversaries find the gaps.' },
+  { n: '02', href: '/services#infrastructure', title: 'Infrastructure', text: 'Resilient, scalable infrastructure design with disaster recovery, IaC, and full observability.' },
+  { n: '03', href: '/services#cost', title: 'Cost Optimisation', text: 'Identify and eliminate waste across cloud spend, tooling and processes, without sacrificing reliability.' },
+  { n: '04', href: '/services#automation', title: 'Automation', text: 'SOPs, playbooks, and automation code that free your team to focus on what only humans can do.' },
 ];
 ---
-
-<Base title="Solutions that last" description="Timeless Relic builds and secures infrastructure that stands the test of time.">
-
-  <!-- Hero -->
-  <section class="hero">
-    <div class="hero-blob" aria-hidden="true"></div>
-    <div class="container hero-inner">
-      <div class="hero-badge">Infrastructure & Security Consulting</div>
-      <h1 class="hero-headline">Solutions that <em>last.</em></h1>
-      <p class="hero-sub">We build and secure infrastructure that stands the test of time.</p>
-      <div class="hero-ctas">
-        <a href="/services" class="btn btn-primary">Our Services</a>
-        <a href="/contact" class="btn btn-outline">Get in touch</a>
+<BaseLayout title="Timeless Relic — Solutions that last." active="">
+  <main>
+    <section class="hero">
+      <div class="hero-glow"></div>
+      <Relic class="hero-relic" />
+      <div class="container hero-inner">
+        <div class="hero-badge reveal"><span class="dot"></span> Infrastructure &amp; Security Consulting</div>
+        <h1 class="hero-title split">Solutions that <span class="last">last.</span></h1>
+        <p class="hero-sub reveal d2">We build and secure infrastructure that stands the test of time.</p>
+        <div class="hero-ctas reveal d3">
+          <a href="/services" class="btn btn-primary">Our services <span class="arrow">↗</span></a>
+          <a href="/contact" class="btn btn-outline">Get in touch</a>
+        </div>
       </div>
-    </div>
-  </section>
+      <div class="scroll-hint"><span class="bar"></span> Scroll</div>
+    </section>
 
-  <!-- Clients -->
-  <section class="clients-section">
-    <div class="container">
-      <p class="clients-label">Companies we've worked with</p>
-      <div class="clients-list">
-        {clients.map(c => <span class="client-name">{c}</span>)}
+    <Marquee />
+
+    <section class="block" id="services">
+      <div class="container">
+        <div class="head reveal">
+          <span class="eyebrow">What we do</span>
+          <h2 class="split">Practical expertise, <em>built to endure.</em></h2>
+          <p>Practical expertise across security, infrastructure and operations.</p>
+        </div>
+        <div class="svc-list">
+          {services.map((s) => (
+            <a class="svc reveal" href={s.href}>
+              <span class="num">{s.n}</span>
+              <div class="body"><h3>{s.title}</h3><p>{s.text}</p></div>
+              <span class="ico">↗</span>
+            </a>
+          ))}
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- What we do -->
-  <section class="section what-we-do">
-    <div class="container">
-      <h2 class="section-heading">What we do</h2>
-      <p class="section-sub">Practical expertise across security, infrastructure, and operations.</p>
-      <div class="features-grid">
-        {features.map(f => (
-          <div class="feature-card">
-            <span class="feature-icon" aria-hidden="true">{f.icon}</span>
-            <h3>{f.title}</h3>
-            <p>{f.description}</p>
+    <section class="block dark" id="approach">
+      <div class="container">
+        <div class="head reveal">
+          <span class="eyebrow">How we work</span>
+          <h2 class="split">Three steps, <em>start to finish.</em></h2>
+          <p>A deliberate process that turns ambiguity into infrastructure you can trust for years.</p>
+        </div>
+        <div class="steps">
+          <div class="step reveal d1"><div class="k">01</div><h4>Assess</h4><p>We map your stack, threat surface and spend, then tell you plainly where the real risks are.</p></div>
+          <div class="step reveal d2"><div class="k">02</div><h4>Build</h4><p>We design and ship resilient, well-documented systems alongside your team, not in a silo.</p></div>
+          <div class="step reveal d3"><div class="k">03</div><h4>Endure</h4><p>We hand over the playbooks and automation so everything keeps standing long after we've gone.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="principles">
+      <div class="container">
+        <div class="head reveal">
+          <span class="eyebrow">How we think</span>
+          <h2 class="split">A few things we <em>believe.</em></h2>
+        </div>
+        <div class="principles">
+          <div class="principle reveal d1">
+            <div class="pn">01</div>
+            <h3>Boring is a feature</h3>
+            <p>The best infrastructure is the kind nobody thinks about. We optimise for the 3am you never get woken up for.</p>
           </div>
-        ))}
+          <div class="principle reveal d2">
+            <div class="pn">02</div>
+            <h3>We work in the open</h3>
+            <p>No black boxes. You get the documentation, the reasoning and the access, so you are never locked into us.</p>
+          </div>
+          <div class="principle reveal d3">
+            <div class="pn">03</div>
+            <h3>Fix the cause</h3>
+            <p>Patching symptoms is easy and pointless. We dig until we understand why something broke, then make it stop.</p>
+          </div>
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  {/* <!-- Testimonials -->
-  <section class="section testimonials-section">
-    <div class="container">
-      <h2 class="section-heading">Our customers love us.</h2>
-      <p class="section-sub">Don't take our word for it.</p>
-      <div class="testimonials-grid">
-        {testimonials.map(t => (
-          <figure class="testimonial-card">
-            <blockquote>
-              <p>"{t.quote}"</p>
-            </blockquote>
-            <figcaption>
-              <span class="testimonial-name">{t.name}</span>
-              <span class="testimonial-company">{t.company}</span>
-            </figcaption>
-          </figure>
-        ))}
+    <section class="block testimonial">
+      <div class="container">
+        <div class="tq reveal">
+          <span class="eyebrow">Client voice</span>
+          <blockquote class="quote">
+            <p>Miguel built our infrastructure at Skeeled from the ground up: a fully self-hosted setup that gave us complete control while cutting costs well below what an AWS-managed equivalent would have run.</p>
+            <p>What stood out most working with him wasn't just the technical execution, it was how he got there. He never takes anything at face value. He consistently asks the right questions, pushes back on assumptions, and refines solutions until they're actually right, not just shipped.</p>
+            <p>Sharp, reliable, and genuinely easy to work with.</p>
+          </blockquote>
+          <div class="who">
+            <div class="av">AT</div>
+            <div>
+              <div class="nm">Artur Teixeira</div>
+              <div class="co">Head of R&amp;D, Skeeled</div>
+            </div>
+          </div>
+        </div>
       </div>
-    </div>
-  </section> */}
+    </section>
 
-  <!-- CTA Band -->
-  <section class="cta-band">
-    <div class="container cta-band-inner">
-      <div>
-        <h2>Ready to build something that lasts?</h2>
-        <p>Let's talk about your infrastructure, security, or operations challenges.</p>
+    <section class="cta">
+      <div class="container reveal">
+        <h2 class="split">Ready to build<br>something that <em>lasts?</em></h2>
+        <p>Let's talk about your infrastructure, security or operations challenges.</p>
+        <a href="/contact" class="btn btn-primary">Get in touch <span class="arrow">↗</span></a>
       </div>
-      <a href="/contact" class="btn btn-primary">Get in touch</a>
-    </div>
-  </section>
-
-</Base>
-
-<style>
-  /* Hero */
-  .hero {
-    position: relative;
-    padding: 130px 0 110px;
-    overflow: hidden;
-  }
-
-  .hero-blob {
-    position: absolute;
-    top: -180px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 900px;
-    height: 600px;
-    background: radial-gradient(ellipse at center, rgba(101, 44, 145, 0.08) 0%, transparent 65%);
-    pointer-events: none;
-  }
-
-  .hero-inner {
-    position: relative;
-    text-align: center;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-  }
-
-  @property --badge-angle {
-    syntax: '<angle>';
-    initial-value: 0deg;
-    inherits: false;
-  }
-
-  @keyframes badge-spin {
-    to { --badge-angle: 360deg; }
-  }
-
-  .hero-badge {
-    display: inline-block;
-    position: relative;
-    padding: 8px 18px;
-    border-radius: 4px;
-    font-size: 0.78rem;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    background: var(--color-primary-faint);
-    color: var(--color-primary);
-    margin-bottom: 28px;
-    isolation: isolate;
-  }
-
-  .hero-badge::before {
-    content: '';
-    position: absolute;
-    inset: -1.5px;
-    border-radius: 5px;
-    background: conic-gradient(
-      from var(--badge-angle),
-      transparent 0%,
-      transparent 30%,
-      #652c91 50%,
-      #9b5fd4 60%,
-      transparent 75%,
-      transparent 100%
-    );
-    z-index: -1;
-    animation: badge-spin 3s linear infinite;
-  }
-
-  .hero-badge::after {
-    content: '';
-    position: absolute;
-    inset: 1px;
-    border-radius: 3px;
-    background: var(--color-primary-faint);
-    z-index: -1;
-  }
-
-  .hero-headline {
-    font-size: clamp(3rem, 8vw, 5.5rem);
-    font-weight: 700;
-    letter-spacing: -0.03em;
-    color: var(--color-text);
-    margin-bottom: 20px;
-    line-height: 1.08;
-  }
-
-  .hero-headline em {
-    font-style: italic;
-    color: var(--color-primary);
-  }
-
-  .hero-sub {
-    font-size: clamp(1.05rem, 2.5vw, 1.25rem);
-    color: var(--color-text-muted);
-    max-width: 500px;
-    margin: 0 auto 40px;
-    line-height: 1.65;
-  }
-
-  .hero-ctas {
-    display: flex;
-    gap: 12px;
-    justify-content: center;
-    flex-wrap: wrap;
-  }
-
-  .hero-ctas .btn {
-    padding: 12px 28px;
-    font-size: 0.95rem;
-  }
-
-  /* Clients */
-  .clients-section {
-    border-top: 1px solid var(--color-border);
-    border-bottom: 1px solid var(--color-border);
-    padding: 40px 0;
-    background: var(--color-bg-surface);
-  }
-
-  .clients-label {
-    font-size: 0.75rem;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    color: var(--color-text-dim);
-    margin-bottom: 24px;
-    text-align: center;
-  }
-
-  .clients-list {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 10px 32px;
-  }
-
-  .client-name {
-    font-size: 0.95rem;
-    font-weight: 500;
-    color: var(--color-light-neutral);
-    transition: color 0.2s;
-  }
-
-  .client-name:hover {
-    color: var(--color-text-muted);
-  }
-
-  /* What we do */
-  .section-heading {
-    font-size: clamp(1.6rem, 3vw, 2.4rem);
-    margin-bottom: 12px;
-    color: var(--color-text);
-  }
-
-  .section-sub {
-    color: var(--color-text-muted);
-    font-size: 1.05rem;
-    margin-bottom: 48px;
-  }
-
-  .features-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-    gap: 16px;
-  }
-
-  .feature-card {
-    background: var(--color-bg-card);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-lg);
-    padding: 28px;
-    box-shadow: var(--card-shadow);
-    transition: box-shadow 0.2s, border-color 0.2s, transform 0.2s;
-  }
-
-  .feature-card:hover {
-    border-color: var(--color-border-hover);
-    box-shadow: var(--card-shadow-hover);
-    transform: translateY(-2px);
-  }
-
-  .feature-icon {
-    font-size: 1.6rem;
-    display: block;
-    margin-bottom: 16px;
-  }
-
-  .feature-card h3 {
-    font-size: 1.05rem;
-    margin-bottom: 10px;
-    color: var(--color-text);
-  }
-
-  .feature-card p {
-    font-size: 0.9rem;
-    color: var(--color-text-muted);
-    line-height: 1.7;
-  }
-
-  /* Testimonials */
-  .testimonials-section {
-    background: var(--color-bg-surface);
-    border-top: 1px solid var(--color-border);
-    border-bottom: 1px solid var(--color-border);
-  }
-
-  .testimonials-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 16px;
-  }
-
-  .testimonial-card {
-    background: var(--color-bg);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-lg);
-    padding: 32px;
-    box-shadow: var(--card-shadow);
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-    transition: box-shadow 0.2s, border-color 0.2s;
-  }
-
-  .testimonial-card:hover {
-    border-color: var(--color-border-hover);
-    box-shadow: var(--card-shadow-hover);
-  }
-
-  .testimonial-card blockquote p {
-    font-size: 0.95rem;
-    color: var(--color-text-muted);
-    line-height: 1.75;
-    font-style: italic;
-  }
-
-  .testimonial-card figcaption {
-    display: flex;
-    flex-direction: column;
-    gap: 3px;
-    padding-top: 16px;
-    border-top: 1px solid var(--color-border);
-  }
-
-  .testimonial-name {
-    font-size: 0.9rem;
-    font-weight: 600;
-    color: var(--color-text);
-  }
-
-  .testimonial-company {
-    font-size: 0.82rem;
-    color: var(--color-primary);
-    font-weight: 500;
-  }
-
-  /* CTA Band */
-  .cta-band {
-    padding: 80px 0;
-    background: var(--color-primary-faint);
-    border-top: 1px solid rgba(101, 44, 145, 0.12);
-  }
-
-  .cta-band-inner {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 32px;
-    flex-wrap: wrap;
-  }
-
-  .cta-band h2 {
-    font-size: clamp(1.4rem, 3vw, 2rem);
-    color: var(--color-text);
-    margin-bottom: 8px;
-  }
-
-  .cta-band p {
-    font-size: 1rem;
-    color: var(--color-text-muted);
-  }
-
-  @media (max-width: 600px) {
-    .cta-band-inner {
-      flex-direction: column;
-      text-align: center;
-    }
-  }
-</style>
+    </section>
+  </main>
+</BaseLayout>

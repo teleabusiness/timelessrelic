@@ -1,127 +1,35 @@
 ---
-const year = new Date().getFullYear();
+import Relic from './Relic.astro';
 ---
-
 <footer>
   <div class="container">
-    <div class="footer-top">
-      <div class="footer-brand">
-        <a href="/" class="footer-logo" aria-label="Timeless Relic home">
-          <img src="/design/logo-one-line-color.svg" alt="Timeless Relic" height="22" loading="lazy" />
+    <div class="f-top">
+      <div class="f-brand">
+        <a href="/" class="brand">
+          <Relic fill="#9b5fd4" />
+          <span>Timeless Relic</span>
         </a>
-        <p class="footer-tagline">Solutions that last.</p>
+        <p>Solutions that last.</p>
       </div>
-
-      <nav class="footer-nav" aria-label="Footer navigation">
-        <div class="footer-nav-group">
-          <span class="footer-nav-label">Company</span>
-          <a href="/about">About</a>
-          <a href="/careers">Careers</a>
-        </div>
-        <div class="footer-nav-group">
-          <span class="footer-nav-label">Work</span>
-          <a href="/services">Services</a>
-          <a href="/blog">Blog</a>
-        </div>
-        <div class="footer-nav-group">
-          <span class="footer-nav-label">Connect</span>
-          <a href="/contact">Contact</a>
-          <a href="mailto:contact@timelessrelic.com">Email us</a>
-          <a href="https://github.com/TimelessRelic" target="_blank" rel="noopener noreferrer">GitHub</a>
-          <a href="https://www.linkedin.com/company/timeless-relic/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-        </div>
-      </nav>
+      <div class="f-col">
+        <h5>Company</h5>
+        <a href="/about">About</a><a href="/careers">Careers</a>
+      </div>
+      <div class="f-col">
+        <h5>Work</h5>
+        <a href="/services">Services</a><a href="/blog">Blog</a>
+      </div>
+      <div class="f-col">
+        <h5>Connect</h5>
+        <a href="/contact">Contact</a>
+        <a href="mailto:contact@timelessrelic.com">Email us</a>
+        <a href="https://github.com/TimelessRelic" target="_blank" rel="noopener">GitHub ↗</a>
+        <a href="https://www.linkedin.com/company/timeless-relic/" target="_blank" rel="noopener">LinkedIn ↗</a>
+      </div>
     </div>
-
-    <div class="footer-bottom">
-      <p>&copy; {year} Timeless Relic LLC. All rights reserved.</p>
+    <div class="f-bottom">
+      <span>© 2026 Timeless Relic LLC. All rights reserved.</span>
+      <span>Solutions that last.</span>
     </div>
   </div>
 </footer>
-
-<style>
-  footer {
-    border-top: 1px solid var(--color-border);
-    padding: 60px 0 32px;
-    background: var(--color-bg-surface);
-  }
-
-  .footer-top {
-    display: grid;
-    grid-template-columns: 1fr 2fr;
-    gap: 48px;
-    padding-bottom: 48px;
-    border-bottom: 1px solid var(--color-border);
-  }
-
-  .footer-logo img {
-    height: 22px;
-    width: auto;
-    opacity: 0.9;
-    transition: opacity 0.2s;
-  }
-
-  .footer-logo:hover img {
-    opacity: 1;
-  }
-
-  .footer-tagline {
-    margin-top: 12px;
-    font-size: 0.875rem;
-    color: var(--color-text-dim);
-  }
-
-  .footer-nav {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 32px;
-  }
-
-  .footer-nav-group {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-  }
-
-  .footer-nav-label {
-    font-size: 0.75rem;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--color-text-dim);
-    margin-bottom: 4px;
-  }
-
-  .footer-nav-group a {
-    font-size: 0.875rem;
-    color: var(--color-text-muted);
-    transition: color 0.2s;
-  }
-
-  .footer-nav-group a:hover {
-    color: var(--color-text);
-  }
-
-  .footer-bottom {
-    padding-top: 24px;
-    font-size: 0.8rem;
-    color: var(--color-text-dim);
-  }
-
-  @media (max-width: 680px) {
-    .footer-top {
-      grid-template-columns: 1fr;
-      gap: 40px;
-    }
-
-    .footer-nav {
-      grid-template-columns: repeat(2, 1fr);
-    }
-  }
-
-  @media (max-width: 400px) {
-    .footer-nav {
-      grid-template-columns: 1fr;
-    }
-  }
-</style>

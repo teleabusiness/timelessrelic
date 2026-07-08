@@ -1,141 +1,88 @@
 ---
-import Base from '../layouts/Base.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const perks = [
+  { t: 'Real ownership', d: 'You own problems end to end and talk straight to the client. No layers of approval between you and the work.' },
+  { t: 'Remote-first', d: 'Work from wherever you think best. We care about the result, not the chair you sat in to make it.' },
+  { t: 'Time to learn', d: 'A budget and the hours to use it. Conferences, courses, certifications, the occasional rabbit hole.' },
+  { t: 'No busywork', d: 'If a task adds nothing, we kill it. Your week is spent on engineering, not status theatre.' },
+  { t: 'Small by choice', d: 'We stay deliberately lean. Your voice is heard because there aren\'t a hundred others drowning it out.' },
+  { t: 'Work that lasts', d: 'We build things meant to outlive us. You\'ll be proud of what your name is attached to.' },
+];
 
 const roles = [
-  {
-    title: 'Administrative Assistant',
-    type: 'Part-time',
-    description: 'Support day-to-day operations: scheduling, communication, document management, and keeping things moving. You\'re organised, reliable, and comfortable working asynchronously with a small remote team.',
-  },
-  {
-    title: 'Social Media Representative',
-    type: 'Freelance',
-    description: 'Create and publish content that represents Timeless Relic authentically. Compensation is per post with a bonus for viral content and a possible percentage per sale. You have a feel for what resonates with technical audiences.',
-  },
-  {
-    title: 'Sales',
-    type: 'Commission',
-    description: 'Bring in new clients and build relationships. Compensation is percentage-based per sale — details to be defined based on your experience and approach. You\'re self-directed and know how to have honest conversations about value.',
-  },
+  { title: 'Hardware Internship', meta: 'A hands-on introduction to the physical side of self-hosted infrastructure: servers, networking and on-prem systems.', subject: 'Application — Hardware Internship' },
+  { title: 'Marketing Internship', meta: 'Help tell the Timeless Relic story: content, social and outreach for a technical brand. A first taste of marketing in the real world.', subject: 'Application — Marketing Internship' },
 ];
 ---
-
-<Base title="Careers" description="Open roles at Timeless Relic — join a bootstrapped team building technology that lasts.">
-
-  <div class="page-header">
-    <div class="container">
-      <h1>Join Us</h1>
-      <p>We're a small, intentional team. We look for people who care about the craft.</p>
-    </div>
-  </div>
-
-  <section class="section intro-section">
-    <div class="container">
-      <div class="intro-inner">
-        <p>
-          Timeless Relic is bootstrapped and growing deliberately. We're not chasing headcount — we're looking for people who take their work seriously, communicate well, and want to build things they're proud of. If that sounds like you, we'd love to hear from you.
-        </p>
+<BaseLayout
+  title="Careers — Timeless Relic"
+  active="careers"
+  description="Work on infrastructure and security that matters, in a small team that values craft over theatre."
+>
+  <main>
+    <header class="page-hero">
+      <div class="hero-glow"></div>
+      <div class="container">
+        <span class="eyebrow reveal">Careers</span>
+        <h1 class="split">Work on systems <em>that matter.</em></h1>
+        <p class="lead reveal d2">We're a small team, so every hire changes who we are. We'd rather wait for the right person than fill a seat.</p>
       </div>
-    </div>
-  </section>
+    </header>
 
-  <section class="section roles-section">
-    <div class="container">
-      <h2 class="roles-heading">Open Roles</h2>
-      <div class="roles-list">
-        {roles.map(role => (
-          <article class="role-card">
-            <div class="role-header">
-              <div>
-                <h3>{role.title}</h3>
-                <span class="role-type">{role.type}</span>
-              </div>
-              <a href="/contact" class="btn btn-outline">Get in touch</a>
-            </div>
-            <p class="role-description">{role.description}</p>
-          </article>
-        ))}
+    <section class="block">
+      <div class="container">
+        <div class="head reveal">
+          <span class="eyebrow">Why here</span>
+          <h2 class="split">A place to do your <em>best work.</em></h2>
+        </div>
+        <div class="perks">
+          {perks.map((p, i) => (
+            <div class={`perk reveal d${(i % 3) + 1}`}><h3>{p.t}</h3><p>{p.d}</p></div>
+          ))}
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-</Base>
+    <section class="block dark">
+      <div class="container">
+        <div class="head reveal">
+          <span class="eyebrow">How we hire</span>
+          <h2 class="split">Short, honest, <em>no games.</em></h2>
+          <p>Three conversations, not three months. We respect your time and expect the same back.</p>
+        </div>
+        <div class="steps">
+          <div class="step reveal d1"><div class="k">01</div><h4>A real chat</h4><p>We talk about your work and ours. No trick questions, no whiteboard theatre.</p></div>
+          <div class="step reveal d2"><div class="k">02</div><h4>A practical look</h4><p>A small, paid piece of real-world work, or a walk through something you've already built.</p></div>
+          <div class="step reveal d3"><div class="k">03</div><h4>A clear answer</h4><p>You hear from us quickly, either way, with feedback you can actually use.</p></div>
+        </div>
+      </div>
+    </section>
 
-<style>
-  .intro-section {
-    border-top: 1px solid var(--color-border);
-    padding-top: 48px;
-    padding-bottom: 48px;
-  }
+    <section class="block">
+      <div class="container">
+        <div class="head reveal">
+          <span class="eyebrow">Who we hire</span>
+          <h2 class="split">The kinds of people <em>we look for.</em></h2>
+          <p>We don't always have a formal opening. When we do, it shows up here. Either way, we read every open application.</p>
+        </div>
+        <div class="roles">
+          {roles.map((r) => (
+            <a class="role reveal" href={`mailto:contact@timelessrelic.com?subject=${encodeURIComponent(r.subject)}`}>
+              <div><h3>{r.title}</h3><div class="meta">{r.meta}</div></div>
+              <span class="tag">Apply ↗</span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
 
-  .intro-inner {
-    max-width: 640px;
-  }
-
-  .intro-inner p {
-    font-size: 1.05rem;
-    color: var(--color-text-muted);
-    line-height: 1.8;
-  }
-
-  /* Roles */
-  .roles-section {
-    border-top: 1px solid var(--color-border);
-  }
-
-  .roles-heading {
-    font-size: clamp(1.4rem, 3vw, 1.9rem);
-    margin-bottom: 32px;
-  }
-
-  .roles-list {
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-  }
-
-  .role-card {
-    background: var(--color-bg-card);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-lg);
-    padding: 28px 32px;
-    box-shadow: var(--card-shadow);
-    transition: box-shadow 0.2s, border-color 0.2s, transform 0.2s;
-  }
-
-  .role-card:hover {
-    border-color: var(--color-border-hover);
-    box-shadow: var(--card-shadow-hover);
-    transform: translateY(-2px);
-  }
-
-  .role-header {
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 20px;
-    margin-bottom: 16px;
-    flex-wrap: wrap;
-  }
-
-  .role-card h3 {
-    font-size: 1.1rem;
-    font-weight: 600;
-    margin-bottom: 6px;
-  }
-
-  .role-type {
-    font-size: 0.78rem;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--color-accent-green);
-  }
-
-  .role-description {
-    font-size: 0.9rem;
-    color: var(--color-text-muted);
-    line-height: 1.7;
-    max-width: 680px;
-  }
-</style>
+    <section class="cta">
+      <div class="container reveal">
+        <h2 class="split">Don't see your <em>exact role?</em></h2>
+        <p>If you're genuinely good at what you do, write to us anyway. Tell us what you'd want to work on.</p>
+        <a href="mailto:contact@timelessrelic.com?subject=Open%20application" class="btn btn-primary">Send an open application <span class="arrow">↗</span></a>
+      </div>
+    </section>
+  </main>
+</BaseLayout>

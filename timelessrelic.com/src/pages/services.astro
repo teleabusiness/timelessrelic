@@ -1,229 +1,81 @@
 ---
-import Base from '../layouts/Base.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
 
 const services = [
   {
-    title: 'White-Hat Hacking',
-    description: 'Pay us to break into your systems before someone else does. We conduct penetration testing both virtually and on-site, delivering a detailed report of findings, exploited vectors, and remediation steps.',
+    id: 'security', n: '01', title: 'Security',
+    text: 'White-hat hacking, security audits, and team training to harden your systems before adversaries find the gaps. We look for the holes the way an attacker would, then help you close them for good.',
+    items: ['Penetration testing and red-team exercises', 'Security audits and threat modelling', 'Cloud and application hardening', 'Incident response planning and team training'],
   },
   {
-    title: 'Security Audits',
-    description: 'Basic and medium-depth security audits covering your infrastructure, codebase, and team practices. Every audit ends with a concrete improvement plan and optional team training so the findings actually stick.',
+    id: 'infrastructure', n: '02', title: 'Infrastructure',
+    text: 'Resilient, scalable infrastructure design with disaster recovery, IaC, and full observability. Systems that scale when you need them to and recover when something goes wrong.',
+    items: ['Cloud architecture and migrations', 'Infrastructure as code and reproducible environments', 'Disaster recovery and backup strategy', 'Monitoring, logging and observability'],
   },
   {
-    title: 'Infrastructure Design',
-    description: 'End-to-end infrastructure architecture: disaster recovery, backup strategies, Infrastructure as Code, full observability (metrics, tracing, logging), and alert fatigue reduction. We design for resilience from day one.',
+    id: 'cost', n: '03', title: 'Cost Optimisation',
+    text: 'Identify and eliminate waste across cloud spend, tooling and processes, without sacrificing reliability. We find the money that quietly leaks out of your stack every month.',
+    items: ['Cloud spend analysis and right-sizing', 'Tooling and licence rationalisation', 'Architecture changes that cut recurring cost', 'Ongoing cost guardrails and alerts'],
   },
   {
-    title: 'Cost Optimisation',
-    description: 'Cloud bills out of control? We audit your spend across providers, identify inefficiencies in architecture and tooling, and build a prioritised plan to cut costs without compromising availability.',
+    id: 'automation', n: '04', title: 'Automation',
+    text: 'SOPs, playbooks, and automation code that free your team to focus on what only humans can do. If you do it more than twice, it probably should not be done by hand.',
+    items: ['Standard operating procedures and runbooks', 'CI/CD pipelines and release automation', 'Repetitive ops work scripted away', 'Self-service tooling for your team'],
   },
-  {
-    title: 'Infrastructure Consulting',
-    description: 'Stuck on a hard infrastructure problem? We bring experience across multiple stacks and cloud providers to help you make the right call — whether that\'s an architectural review, a migration strategy, or a technology choice.',
-  },
-  {
-    title: 'Debugging',
-    description: 'Sometimes things break in ways that defy explanation. We dig into infrastructure and software issues — distributed system problems, performance regressions, mysterious failures — and find root causes.',
-  },
-  {
-    title: 'Automation & SOPs/Playbooks',
-    description: 'We build automation that actually gets used: runbooks your team can follow, playbooks for incident response, automation code, and AI agents for repetitive tasks. The goal is always reliable delegation — to people or machines.',
-  },
-  {
-    title: 'Time Management Consultancy',
-    description: 'For teams and individuals. We help engineering teams and leaders design workflows, priorities, and habits that produce sustained output without burnout.',
-  },
-];
-
-const stack = ['Elixir', 'Phoenix / LiveView', 'PostgreSQL'];
-
-const technologies = [
-  'Terraform', 'Linux / BSD', 'Kubernetes', 'Git',
-  'Elixir', 'Phoenix / LiveView', 'AI & LLMs',
-  'Prometheus', 'Grafana', 'SigNoz',
-];
-
-const clouds = [
-  'AWS', 'OVH', 'Scaleway', 'GCP', 'Azure', 'Hetzner', 'Digital Ocean',
 ];
 ---
+<BaseLayout
+  title="Services — Timeless Relic"
+  active="services"
+  description="Security, infrastructure, cost optimisation and automation. What we do and how an engagement works."
+>
+  <main>
+    <header class="page-hero">
+      <div class="hero-glow"></div>
+      <div class="container">
+        <span class="eyebrow reveal">Services</span>
+        <h1 class="split">Four ways we keep <em>your systems standing.</em></h1>
+        <p class="lead reveal d2">We work across security, infrastructure and operations. Most engagements pull from more than one of these.</p>
+      </div>
+    </header>
 
-<Base title="Services" description="Security, infrastructure, cost optimisation, automation, and consulting — from Timeless Relic.">
-
-  <div class="page-header">
-    <div class="container">
-      <h1>What We Do</h1>
-      <p>We go deep on the problems that matter most to your business.</p>
-    </div>
-  </div>
-
-  <section class="section services-section">
-    <div class="container">
-      <div class="services-grid">
-        {services.map(s => (
-          <article class="service-card">
-            <h2>{s.title}</h2>
-            <p>{s.description}</p>
+    <section class="block" style="padding-top:0">
+      <div class="container">
+        {services.map((s) => (
+          <article class="svc-detail reveal" id={s.id}>
+            <div class="sd-head"><span class="num">{s.n}</span><h2>{s.title}</h2></div>
+            <div class="sd-body">
+              <p>{s.text}</p>
+              <ul class="feat-list">
+                {s.items.map((it) => <li>{it}</li>)}
+              </ul>
+            </div>
           </article>
         ))}
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section class="section stack-section">
-    <div class="container">
-      <div class="stack-inner">
-        <div class="favourite-stack">
-          <p class="stack-label">Favourite stack</p>
-          <div class="stack-pills">
-            {stack.map(t => (
-              <span class="pill pill-accent">{t}</span>
-            ))}
-          </div>
+    <section class="block dark">
+      <div class="container">
+        <div class="head reveal">
+          <span class="eyebrow">How an engagement works</span>
+          <h2 class="split">Three steps, <em>start to finish.</em></h2>
+          <p>A deliberate process that turns ambiguity into infrastructure you can trust for years.</p>
         </div>
-
-        <div class="tech-list">
-          <p class="stack-label">Favourite technologies</p>
-          <div class="stack-pills">
-            {technologies.map(t => (
-              <span class="pill">{t}</span>
-            ))}
-          </div>
-        </div>
-
-        <div class="cloud-list">
-          <p class="stack-label">Cloud providers</p>
-          <div class="stack-pills">
-            {clouds.map(c => (
-              <span class="pill">{c}</span>
-            ))}
-          </div>
+        <div class="steps">
+          <div class="step reveal d1"><div class="k">01</div><h4>Assess</h4><p>We map your stack, threat surface and spend, then tell you plainly where the real risks are.</p></div>
+          <div class="step reveal d2"><div class="k">02</div><h4>Build</h4><p>We design and ship resilient, well-documented systems alongside your team, not in a silo.</p></div>
+          <div class="step reveal d3"><div class="k">03</div><h4>Endure</h4><p>We hand over the playbooks and automation so everything keeps standing long after we've gone.</p></div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section class="cta-band">
-    <div class="container cta-band-inner">
-      <h2>Ready to get started?</h2>
-      <a href="/contact" class="btn btn-primary">Get in touch</a>
-    </div>
-  </section>
-
-</Base>
-
-<style>
-  .services-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: 20px;
-  }
-
-  .service-card {
-    background: var(--color-bg-card);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-lg);
-    padding: 32px;
-    box-shadow: var(--card-shadow);
-    transition: box-shadow 0.2s, border-color 0.2s, transform 0.2s;
-  }
-
-  .service-card:hover {
-    border-color: var(--color-border-hover);
-    box-shadow: var(--card-shadow-hover);
-    transform: translateY(-2px);
-  }
-
-  .service-card h2 {
-    font-size: 1.1rem;
-    margin-bottom: 12px;
-    color: var(--color-text);
-  }
-
-  .service-card p {
-    font-size: 0.9rem;
-    color: var(--color-text-muted);
-    line-height: 1.7;
-  }
-
-  /* Stack section */
-  .stack-section {
-    border-top: 1px solid var(--color-border);
-  }
-
-  .stack-inner {
-    display: flex;
-    flex-direction: column;
-    gap: 40px;
-  }
-
-  .stack-label {
-    font-size: 0.78rem;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    color: var(--color-text-dim);
-    margin-bottom: 14px;
-  }
-
-  .stack-pills {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-  }
-
-  .pill {
-    display: inline-block;
-    padding: 5px 14px;
-    border-radius: 100px;
-    font-size: 0.85rem;
-    font-weight: 500;
-    border: 1px solid var(--color-border);
-    color: var(--color-text-muted);
-    background: var(--color-bg-card);
-    transition: border-color 0.2s, color 0.2s;
-  }
-
-  .pill:hover {
-    border-color: var(--color-dark-neutral);
-    color: var(--color-text);
-  }
-
-  .pill-accent {
-    border-color: rgba(101, 44, 145, 0.3);
-    color: var(--color-primary);
-    background: var(--color-primary-faint);
-  }
-
-  .pill-accent:hover {
-    border-color: var(--color-primary);
-    background: var(--color-primary-faint);
-  }
-
-  /* CTA */
-  .cta-band {
-    padding: 80px 0;
-    background: var(--color-primary-faint);
-    border-top: 1px solid rgba(101, 44, 145, 0.12);
-  }
-
-  .cta-band-inner {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 32px;
-    flex-wrap: wrap;
-  }
-
-  .cta-band h2 {
-    font-size: clamp(1.4rem, 3vw, 2rem);
-  }
-
-  @media (max-width: 600px) {
-    .cta-band-inner {
-      flex-direction: column;
-      text-align: center;
-    }
-  }
-</style>
+    <section class="cta">
+      <div class="container reveal">
+        <h2 class="split">Not sure which one <em>you need?</em></h2>
+        <p>Most people aren't. Describe the problem and we'll point you at the right starting place.</p>
+        <a href="/contact" class="btn btn-primary">Get in touch <span class="arrow">↗</span></a>
+      </div>
+    </section>
+  </main>
+</BaseLayout>

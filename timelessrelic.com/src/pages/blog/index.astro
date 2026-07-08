@@ -1,331 +1,58 @@
 ---
+import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getCollection } from 'astro:content';
-import Base from '../../layouts/Base.astro';
 
-const allPosts = (await getCollection('blog')).sort(
-  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
-);
+const posts = (await getCollection('blog', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 
-const categories = ['all', 'announcements', 'guides'];
-
-function readingTime(body: string) {
-  return Math.max(1, Math.round(body.split(/\s+/).length / 200));
-}
-
-function formatDate(date: Date) {
-  return date.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
-}
+const fmt = (d: Date) => d.toLocaleDateString('en-GB', { year: 'numeric', month: 'short', day: 'numeric' });
 ---
-
-<Base title="Blog" description="Tales from Timeless Relic — thoughts on infrastructure, security, and building systems that last.">
-  <div class="blog-page container">
-    <header class="blog-header">
-      <div class="blog-header-text">
-        <h1>Tales from Timeless Relic</h1>
-        <p>Thoughts on infrastructure, security, and building systems that last.</p>
+<BaseLayout
+  title="Blog — Tales from Timeless Relic"
+  active="blog"
+  description="Notes on infrastructure, security and the occasional war story from the Timeless Relic team."
+>
+  <main>
+    <header class="page-hero">
+      <div class="hero-glow"></div>
+      <div class="container">
+        <span class="eyebrow reveal">Blog</span>
+        <h1 class="split">Tales from <em>Timeless Relic.</em></h1>
+        <p class="lead reveal d2">Notes on infrastructure, security and the occasional war story. Written when we have something worth saying, not on a content calendar.</p>
       </div>
-      <a href="/blog/rss.xml" class="rss-link" aria-label="RSS Feed">
-        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-          <path d="M6.18 15.64a2.18 2.18 0 0 1 2.18 2.18C8.36 19.01 7.38 20 6.18 20C4.98 20 4 19.01 4 17.82a2.18 2.18 0 0 1 2.18-2.18M4 4.44A15.56 15.56 0 0 1 19.56 20h-2.83A12.73 12.73 0 0 0 4 7.27V4.44m0 5.66a9.9 9.9 0 0 1 9.9 9.9h-2.83A7.07 7.07 0 0 0 4 12.93V10.1z"/>
-        </svg>
-        RSS Feed
-      </a>
     </header>
 
-    <div class="blog-controls">
-      <div class="category-filters" role="group" aria-label="Filter by category">
-        {categories.map(cat => (
-          <button
-            class:list={['filter-btn', { active: cat === 'all' }]}
-            data-category={cat}
-          >
-            {cat === 'all' ? 'All posts' : cat.charAt(0).toUpperCase() + cat.slice(1)}
-          </button>
-        ))}
+    <section class="block">
+      <div class="container narrow">
+        {posts.length === 0 ? (
+          <div class="empty reveal">
+            <div class="big">Nothing published just yet.</div>
+            <p>We're heads-down on client work, but the first write-ups are on their way. Subscribe to the feed and you'll see them the moment they land.</p>
+            <p style="margin-top:26px">
+              <a href="/rss.xml" class="btn btn-outline">RSS feed</a>
+              <a href="https://www.linkedin.com/company/timeless-relic/" target="_blank" rel="noopener" class="btn btn-primary" style="margin-left:10px">Follow on LinkedIn <span class="arrow">↗</span></a>
+            </p>
+          </div>
+        ) : (
+          <div class="posts">
+            {posts.map((p) => (
+              <a class="post reveal" href={`/blog/${p.slug}`}>
+                <span class="date">{fmt(p.data.date)}{p.data.category ? <><br /><em class="post-cat">{p.data.category}</em></> : null}</span>
+                <div><h3>{p.data.title}</h3><p>{p.data.description}</p></div>
+                <span class="read">Read ↗</span>
+              </a>
+            ))}
+          </div>
+        )}
       </div>
-      <div class="search-wrapper">
-        <svg class="search-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
-        </svg>
-        <input
-          type="search"
-          id="blog-search"
-          placeholder="Search articles…"
-          autocomplete="off"
-        />
+    </section>
+
+    <section class="cta">
+      <div class="container reveal">
+        <h2 class="split">Got a topic you'd <em>want us to cover?</em></h2>
+        <p>We write best when someone actually wants the answer. Tell us what you're stuck on.</p>
+        <a href="/contact" class="btn btn-primary">Get in touch <span class="arrow">↗</span></a>
       </div>
-    </div>
-
-    <ul class="post-list" id="post-list">
-      {allPosts.map(post => (
-        <li
-          class="post-item"
-          data-category={post.data.category}
-          data-title={post.data.title.toLowerCase()}
-          data-description={post.data.description.toLowerCase()}
-        >
-          <a href={`/blog/${post.slug}`} class="post-link">
-            <div class="post-meta">
-              <span class:list={['category-badge', `cat-${post.data.category}`]}>
-                {post.data.category.charAt(0).toUpperCase() + post.data.category.slice(1)}
-              </span>
-              <time datetime={post.data.pubDate.toISOString()}>
-                {formatDate(post.data.pubDate)}
-              </time>
-              <span class="reading-time">{readingTime(post.body)} min read</span>
-            </div>
-            <h2 class="post-title">{post.data.title}</h2>
-            <p class="post-description">{post.data.description}</p>
-          </a>
-        </li>
-      ))}
-    </ul>
-
-    <p class="no-results" id="no-results" hidden>No articles match your search.</p>
-  </div>
-</Base>
-
-<script>
-  const searchInput = document.getElementById('blog-search') as HTMLInputElement;
-  const filterBtns = document.querySelectorAll<HTMLButtonElement>('.filter-btn');
-  const postItems = document.querySelectorAll<HTMLLIElement>('.post-item');
-  const noResults = document.getElementById('no-results')!;
-
-  let activeCategory = 'all';
-  let searchQuery = '';
-
-  function applyFilters() {
-    let visible = 0;
-    postItems.forEach(item => {
-      const matchCat = activeCategory === 'all' || item.dataset.category === activeCategory;
-      const searchText = (item.dataset.title ?? '') + ' ' + (item.dataset.description ?? '');
-      const matchSearch = searchQuery === '' || searchText.includes(searchQuery);
-      const show = matchCat && matchSearch;
-      item.hidden = !show;
-      if (show) visible++;
-    });
-    noResults.hidden = visible > 0;
-  }
-
-  filterBtns.forEach(btn => {
-    btn.addEventListener('click', () => {
-      filterBtns.forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      activeCategory = btn.dataset.category ?? 'all';
-      applyFilters();
-    });
-  });
-
-  searchInput.addEventListener('input', () => {
-    searchQuery = searchInput.value.trim().toLowerCase();
-    applyFilters();
-  });
-</script>
-
-<style>
-  .blog-page {
-    padding-top: 80px;
-    padding-bottom: 100px;
-    max-width: 1000px;
-  }
-
-  .blog-header {
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 24px;
-    padding: 60px 0 48px;
-    border-bottom: 1px solid var(--color-border);
-  }
-
-  .blog-header h1 {
-    font-size: clamp(1.75rem, 4vw, 2.5rem);
-    margin-bottom: 8px;
-  }
-
-  .blog-header p {
-    font-size: 1rem;
-    color: var(--color-text-muted);
-  }
-
-  .rss-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 8px 14px;
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-sm);
-    font-size: 0.8rem;
-    font-weight: 500;
-    color: var(--color-text-muted);
-    white-space: nowrap;
-    flex-shrink: 0;
-    transition: color 0.2s, border-color 0.2s;
-    margin-top: 6px;
-  }
-
-  .rss-link:hover {
-    color: var(--color-text);
-    border-color: var(--color-dark-neutral);
-  }
-
-  .blog-controls {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-    padding: 24px 0;
-    flex-wrap: wrap;
-  }
-
-  .category-filters {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-  }
-
-  .filter-btn {
-    padding: 6px 14px;
-    border-radius: 100px;
-    font-size: 0.8rem;
-    font-weight: 500;
-    color: var(--color-text-muted);
-    border: 1px solid var(--color-border);
-    background: transparent;
-    cursor: pointer;
-    transition: all 0.15s ease;
-  }
-
-  .filter-btn:hover {
-    color: var(--color-text);
-    border-color: var(--color-dark-neutral);
-  }
-
-  .filter-btn.active {
-    background: var(--color-text);
-    color: var(--color-bg);
-    border-color: var(--color-text);
-  }
-
-  .search-wrapper {
-    position: relative;
-    flex-shrink: 0;
-  }
-
-  .search-icon {
-    position: absolute;
-    left: 10px;
-    top: 50%;
-    transform: translateY(-50%);
-    color: var(--color-text-dim);
-    pointer-events: none;
-  }
-
-  #blog-search {
-    padding: 7px 12px 7px 34px;
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-sm);
-    background: var(--color-bg-surface);
-    font-family: var(--font-sans);
-    font-size: 0.85rem;
-    color: var(--color-text);
-    width: 200px;
-    outline: none;
-    transition: border-color 0.2s;
-  }
-
-  #blog-search::placeholder {
-    color: var(--color-text-dim);
-  }
-
-  #blog-search:focus {
-    border-color: var(--color-primary);
-  }
-
-  .post-list {
-    list-style: none;
-  }
-
-  .post-item {
-    border-bottom: 1px solid var(--color-border);
-  }
-
-  .post-link {
-    display: block;
-    padding: 32px 0;
-    transition: none;
-  }
-
-  .post-link:hover .post-title {
-    color: var(--color-primary);
-  }
-
-  .post-meta {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    margin-bottom: 10px;
-    flex-wrap: wrap;
-  }
-
-  .category-badge {
-    display: inline-block;
-    padding: 2px 10px;
-    border-radius: 100px;
-    font-size: 0.72rem;
-    font-weight: 600;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-  }
-
-  .cat-announcements { background: #eff6ff; color: #2563eb; }
-  .cat-guides        { background: #f0fdf9; color: var(--color-accent-green); }
-
-  .post-meta time,
-  .reading-time {
-    font-size: 0.82rem;
-    color: var(--color-text-dim);
-  }
-
-  .post-title {
-    font-size: 1.2rem;
-    font-weight: 600;
-    color: var(--color-text);
-    margin-bottom: 8px;
-    transition: color 0.15s;
-    line-height: 1.35;
-  }
-
-  .post-description {
-    font-size: 0.9rem;
-    color: var(--color-text-muted);
-    line-height: 1.6;
-  }
-
-  .no-results {
-    padding: 48px 0;
-    text-align: center;
-    color: var(--color-text-dim);
-    font-size: 0.9rem;
-  }
-
-  @media (max-width: 600px) {
-    .blog-header {
-      flex-direction: column;
-      gap: 16px;
-    }
-
-    .blog-controls {
-      flex-direction: column;
-      align-items: stretch;
-    }
-
-    #blog-search {
-      width: 100%;
-    }
-
-    .search-wrapper {
-      width: 100%;
-    }
-  }
-</style>
+    </section>
+  </main>
+</BaseLayout>
