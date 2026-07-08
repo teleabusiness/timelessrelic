@@ -31,7 +31,8 @@ Compact mark for use at small sizes (app icons, favicons, UI).
 
 | Preview | File | Description |
 |---|---|---|
-| <a href="favicon.ico"><img src="favicon.ico" width="24"/></a> | `favicon.ico` | Browser favicon |
+| <a href="favicon.svg"><img src="favicon.svg" width="24"/></a> | `favicon.svg` | Browser favicon — scalable relic mark (color `#652c91`), preferred |
+| <a href="favicon.ico"><img src="favicon.ico" width="24"/></a> | `favicon.ico` | Browser favicon — raster fallback |
 | <a href="icon-color.png"><img src="icon-color.png" width="32"/></a> | `icon-color.png` | Primary color mark (`#652c91`) |
 | <a href="icon-black.png"><img src="icon-black.png" width="32"/></a> | `icon-black.png` | Black mark — for use on light backgrounds |
 | <a href="icon-white.png"><img src="icon-white.png" width="32"/></a> | `icon-white.png` | White mark — for use on dark backgrounds |
