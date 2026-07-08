@@ -1,5 +1,7 @@
 ---
 import Relic from './Relic.astro';
+
+const year = new Date().getFullYear();
 ---
 <footer>
   <div class="container">
@@ -28,7 +30,7 @@ import Relic from './Relic.astro';
       </div>
     </div>
     <div class="f-bottom">
-      <span>© 2026 Timeless Relic LLC. All rights reserved.</span>
+      <span>© {year} Timeless Relic LLC. All rights reserved.</span>
       <span>Solutions that last.</span>
     </div>
   </div>
