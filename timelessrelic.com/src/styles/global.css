@@ -272,6 +272,9 @@ footer{background:var(--ink);color:var(--paper);padding:80px 0 36px}
 /* ===== MOBILE NAV ===== */
 @media(max-width:880px){
   .nav-toggle{display:flex}
+  /* When the menu is open, make the bar fully opaque so scrolled page
+     content doesn't bleed through the translucent nav into the top strip. */
+  nav:has(.nav-links.open){background:var(--paper);backdrop-filter:none;border-bottom-color:var(--line-soft)}
   .nav-links{position:fixed;inset:74px 0 auto 0;flex-direction:column;align-items:stretch;gap:0;background:var(--paper);border-bottom:1px solid var(--line);padding:14px var(--pad) 26px;transform:translateY(-130%);transition:transform .5s var(--ease);box-shadow:0 20px 40px -20px rgba(0,0,0,.2)}
   .nav-links.open{transform:none}
   .nav-links a.link{padding:14px 4px;font-size:1.05rem}
