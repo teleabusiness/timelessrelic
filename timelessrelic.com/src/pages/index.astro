@@ -12,17 +12,35 @@ const services = [
 ---
 <BaseLayout title="Timeless Relic — Solutions that last." active="">
   <main>
+    <dialog class="film-dialog" aria-label="Timeless Relic film">
+      <button class="film-close" type="button">Close ✕</button>
+      <video class="film-player" controls playsinline preload="none" poster="/video/timeless-relic-poster.jpg" data-src="/video/timeless-relic.mp4"></video>
+    </dialog>
+
     <section class="hero">
       <div class="hero-glow"></div>
       <Relic class="hero-relic" />
-      <div class="container hero-inner">
-        <div class="hero-badge reveal"><span class="dot"></span> Infrastructure &amp; Security Consulting</div>
+      <div class="container hero-grid">
+      <div class="hero-inner">
+        <div class="hero-badge reveal"><span class="dot"></span> Infrastructure Consulting</div>
         <h1 class="hero-title split">Solutions that <span class="last">last.</span></h1>
         <p class="hero-sub reveal d2">We build and secure infrastructure that stands the test of time.</p>
         <div class="hero-ctas reveal d3">
           <a href="/services" class="btn btn-primary">Our services <span class="arrow">↗</span></a>
           <a href="/contact" class="btn btn-outline">Get in touch</a>
         </div>
+      </div>
+      <figure class="film">
+          <div class="film-stage">
+            <video class="film-preview" muted loop playsinline autoplay preload="metadata" poster="/video/timeless-relic-poster.jpg" aria-hidden="true" tabindex="-1">
+              <source src="/video/timeless-relic-preview.mp4" type="video/mp4" />
+            </video>
+            <a class="film-play" href="/video/timeless-relic.mp4" aria-haspopup="dialog" aria-label="Watch the Timeless Relic film, 1 minute 8 seconds">
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="m9 5 11 7-11 7V5Z" fill="currentColor"/></svg>
+              <span>Watch the film <span class="film-duration">1:08</span></span>
+            </a>
+          </div>
+        </figure>
       </div>
       <div class="scroll-hint"><span class="bar"></span> Scroll</div>
     </section>
@@ -116,5 +134,30 @@ const services = [
         <a href="/contact" class="btn btn-primary">Get in touch <span class="arrow">↗</span></a>
       </div>
     </section>
+    <script is:inline>
+      (() => {
+        const link = document.querySelector('.film-play');
+        const modal = document.querySelector('.film-dialog');
+        const player = document.querySelector('.film-player');
+        const preview = document.querySelector('.film-preview');
+        if (!link || !modal || !player) return;
+        link.addEventListener('click', (e) => {
+          if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || typeof modal.showModal !== 'function') return;
+          e.preventDefault();
+          preview.pause();
+          if (!player.getAttribute('src')) player.src = player.dataset.src;
+          modal.showModal();
+          player.currentTime = 0;
+          player.play().catch(() => {});
+        });
+        modal.querySelector('.film-close').addEventListener('click', () => modal.close());
+        modal.addEventListener('click', (e) => { if (e.target === modal) modal.close(); });
+        modal.addEventListener('close', () => {
+          player.pause(); player.removeAttribute('src'); player.load();
+          preview.play().catch(() => {});
+          link.focus({ preventScroll: true });
+        });
+      })();
+    </script>
   </main>
 </BaseLayout>
