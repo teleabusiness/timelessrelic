@@ -137,18 +137,24 @@ const services = [
     <script is:inline>
       (() => {
         const link = document.querySelector('.film-play');
+        const stage = document.querySelector('.film-stage');
         const modal = document.querySelector('.film-dialog');
         const player = document.querySelector('.film-player');
         const preview = document.querySelector('.film-preview');
         if (!link || !modal || !player) return;
-        link.addEventListener('click', (e) => {
-          if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || typeof modal.showModal !== 'function') return;
-          e.preventDefault();
+        const open = () => {
           preview.pause();
           if (!player.getAttribute('src')) player.src = player.dataset.src;
           modal.showModal();
           player.currentTime = 0;
           player.play().catch(() => {});
+          if (player.requestFullscreen) player.requestFullscreen().catch(() => {});
+        };
+        // The whole card opens the film, not just the button.
+        stage.addEventListener('click', (e) => {
+          if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || typeof modal.showModal !== 'function') return;
+          e.preventDefault();
+          open();
         });
         modal.querySelector('.film-close').addEventListener('click', () => modal.close());
         modal.addEventListener('click', (e) => { if (e.target === modal) modal.close(); });
